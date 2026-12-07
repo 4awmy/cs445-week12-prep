@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS445 Week 12 — MCQ &amp; Give an Example Trainer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            <path d="m9 9.5 2 2 4-4" />
+          </svg>
+        </span>
+        <div>
+          <h1 class="site-title">CS445 Week 12 Exam Trainer</h1>
+          <p class="site-meta">Ch. 6b, 7, 8 &amp; 9 &middot; Prof. Mostafa Abdelazim &middot; 41 In-Scope MCQs + 11 Give an Example Prompts</p>
+        </div>
+      </div>
+      <div class="session-pill" id="globalProgress" aria-live="polite">
+        <span class="dot"></span>
+        <span id="globalProgressText">0 / 41 MCQs &middot; 0 / 11 Examples</span>
+      </div>
+    </div>
+
+    <nav class="tabbar" role="tablist" aria-label="Study sections">
+      <div class="container tabbar-inner">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="all-mcqs">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
+          All MCQs <span class="tab-count">41</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="past-exams">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          Previous Exams <span class="tab-count">26</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="exam-sim">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          Exam Simulator <span class="tab-badge">Inverted</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="give-example">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Give an Example <span class="tab-count">11</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <!-- TAB 1: ALL MCQs -->
+    <section class="panel active" id="panel-all-mcqs" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>Complete In-Scope MCQ Bank</h2>
+          <p class="panel-sub">Exact Sebesta test-bank pool (Ch. 6b Pointers through Ch. 9 Coroutines). Option order is fixed in Study Mode or shuffled on demand.</p>
+        </div>
+        <div class="mode-switch" role="group" aria-label="All MCQs mode">
+          <button class="seg-btn active" data-all-mode="practice">Practice</button>
+          <button class="seg-btn" data-all-mode="study">Study Key</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-row" id="chapterFilters">
+          <button class="chip active" data-ch="all">All Chapters (41)</button>
+          <button class="chip" data-ch="6b">Ch. 6b Pointers (6)</button>
+          <button class="chip" data-ch="7">Ch. 7 Expressions (8)</button>
+          <button class="chip" data-ch="8">Ch. 8 Control (10)</button>
+          <button class="chip" data-ch="9">Ch. 9 Subprograms (17)</button>
+        </div>
+        <div class="toolbar-right">
+          <input type="search" id="mcqSearch" class="search-input" placeholder="Filter by keyword (e.g. Ada, switch, binding)..." aria-label="Filter MCQs" />
+          <button class="btn-secondary" id="shuffleAllBtn" type="button">Shuffle Options</button>
+          <button class="btn-ghost" id="resetAllBtn" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div class="score-strip" id="allMcqScoreStrip"></div>
+      <div class="q-list" id="allMcqList"></div>
+    </section>
+
+    <!-- TAB 2: PREVIOUS EXAMS -->
+    <section class="panel" id="panel-past-exams" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>Previous 12th-Week Exam MCQs (2021 &ndash; 2024)</h2>
+          <p class="panel-sub">Real papers by Prof. Mostafa Abdelazim. Notice how 5 of 6 MCQs on 2024 Dec were recycled verbatim from 2021 Model A &amp; B.</p>
+        </div>
+        <div class="mode-switch" role="group" aria-label="Past exam selector" id="examPaperTabs">
+          <button class="seg-btn active" data-exam="2024">2024 Dec (6)</button>
+          <button class="seg-btn" data-exam="2021A">2021 Model A (10)</button>
+          <button class="seg-btn" data-exam="2021B">2021 Model B (10)</button>
+          <button class="seg-btn" data-exam="all">All Papers (26)</button>
+        </div>
+      </div>
+
+      <div class="exam-banner" id="pastExamBanner"></div>
+      <div class="q-list" id="pastExamList"></div>
+      <div class="exam-footer" id="pastExamFooter"></div>
+    </section>
+
+    <!-- TAB 3: EXAM SIMULATOR (RANDOMIZED & INVERTED) -->
+    <section class="panel" id="panel-exam-sim" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>Randomized Exam Simulator (Abdelazim Pattern)</h2>
+          <p class="panel-sub">Matches his exact sequential chapter quota, shuffles all answer choices, and randomly inverts stems (<code>is</code> &harr; <code>is not</code>, <code>does</code> &harr; <code>does not</code>) so you read every word.</p>
+        </div>
+        <button class="btn-primary" id="newSimBtn" type="button">Generate New Exam</button>
+      </div>
+
+      <div class="sim-controls">
+        <div class="control-group">
+          <label for="simBlueprint">Blueprint</label>
+          <select id="simBlueprint" class="select-input">
+            <option value="2026">2026 Format — 6 Qs (2 Ch.7 + 2 Ch.8 + 2 Ch.9)</option>
+            <option value="2026-6b">2026 + Ch. 6b — 6 Qs (1 Ch.6b + 1 Ch.7 + 2 Ch.8 + 2 Ch.9)</option>
+            <option value="2021">2021 Format — 10 Qs (3 Ch.7 + 3 Ch.8 + 4 Ch.9)</option>
+            <option value="full">Full Gauntlet — 15 Qs (All Chapters)</option>
+          </select>
+        </div>
+
+        <label class="toggle-control">
+          <input type="checkbox" id="simInvertToggle" checked />
+          <span>Invert stems (<code>is</code> &harr; <code>is not</code>)</span>
+        </label>
+
+        <label class="toggle-control">
+          <input type="checkbox" id="simTimerToggle" />
+          <span>10-min timer</span>
+        </label>
+
+        <div class="timer-display" id="simTimerDisplay" hidden>10:00</div>
+      </div>
+
+      <div class="sim-status" id="simStatus"></div>
+      <div class="q-list" id="simList"></div>
+      <div class="exam-footer" id="simFooter"></div>
+    </section>
+
+    <!-- TAB 4: GIVE AN EXAMPLE -->
+    <section class="panel" id="panel-give-example" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>Give an Example &amp; Explain (Q2b &mdash; 4 Marks)</h2>
+          <p class="panel-sub">All 11 exact exam &amp; lecture prompts ranked by probability. Hide answers to test yourself on blank paper, then mark each prompt mastered.</p>
+        </div>
+        <div class="toolbar-right">
+          <button class="btn-secondary" id="toggleAllExamplesBtn" type="button">Hide All Answers</button>
+          <button class="btn-ghost" id="resetExamplesBtn" type="button">Reset Mastery</button>
+        </div>
+      </div>
+
+      <div class="filter-row" id="tierFilters">
+        <button class="chip active" data-tier="all">All Prompts (11)</button>
+        <button class="chip" data-tier="1">Tier 1 &mdash; Guaranteed (3)</button>
+        <button class="chip" data-tier="2">Tier 2 &mdash; Fresh for 2026 (3)</button>
+        <button class="chip" data-tier="3">Tier 3 &mdash; Past Exam Pool (5)</button>
+      </div>
+
+      <div class="example-list" id="exampleList"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>CS445 / CCS4306 &middot; Structure of Programming Languages &middot; Week 12 Exam Prep</span>
+      <span>Progress saved locally in your browser</span>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
