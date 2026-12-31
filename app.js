@@ -1,11 +1,7 @@
 (() => {
   const STORAGE_KEY = "cs445_w12_trainer_v1";
   const FINAL_MCQ_BANK = MASTER_MCQ_BANK; // 84 questions from the full Ch 5–11 PDF
-
-  // Build lookup map including extra 2021B Q4
-  const QUESTION_MAP = new Map();
-  MCQ_BANK.forEach((q) => QUESTION_MAP.set(q.id, q));
-  Object.values(EXTRA_PAST_EXAM_QUESTIONS).forEach((q) => QUESTION_MAP.set(q.id, q));
+  const QUESTION_MAP = new Map(FINAL_MCQ_BANK.map(q => [q.id, q]));
 
   const saved = loadState();
 
@@ -14,16 +10,12 @@
     // Tab 1: All MCQs
     allMode: "practice",
     allChapter: "all",
+    allFinalOnly: false,
     allSearch: "",
     allShuffleSeed: 0,
     allSelections: {}, // id -> Set(optionIndex in displayed order)
     allChecked: saved.allChecked || {}, // id -> { correct: bool }
     allOrders: {}, // id -> array of original option indices
-
-    // Tab 2: Previous Exams
-    pastPaper: "2024",
-    pastSelections: {}, // qKey -> Set(optionIdx)
-    pastSubmitted: false,
 
     // Tab 3: Exam Simulator
     simBlueprint: "2026",
@@ -251,8 +243,9 @@
 
     const filtered = FINAL_MCQ_BANK.filter((q) => {
       if (state.allChapter !== "all" && q.chapter !== state.allChapter) return false;
+      if (state.allFinalOnly && !q.finalAppearances?.length) return false;
       if (search) {
-        const hay = `${q.stem} ${q.options.join(" ")} ${q.exams.join(" ")}`.toLowerCase();
+        const hay = `${q.stem} ${q.options.join(" ")} ${(q.finalAppearances || []).join(" ")}`.toLowerCase();
         if (!hay.includes(search)) return false;
       }
       return true;
@@ -291,7 +284,7 @@
         options: displayedOpts,
         correctIndices: displayedCorrect,
         chapter: q.chapter,
-        exams: q.exams,
+        exams: q.finalAppearances?.length ? q.finalAppearances.map(a => `Final ${a}`) : [],
         ref: q.keyNote ? `${q.ref} | KEY CAUTION: ${q.keyNote}` : q.ref,
         isInverted: false,
         selectedSet: sel,
@@ -339,6 +332,11 @@
     });
   });
 
+  document.getElementById("finalOnlyFilter")?.addEventListener("change", e => {
+    state.allFinalOnly = e.target.checked;
+    renderAllMcqs();
+  });
+
   document.getElementById("mcqSearch").addEventListener("input", (e) => {
     state.allSearch = e.target.value;
     renderAllMcqs();
@@ -358,129 +356,6 @@
     state.allChecked = {};
     persistState();
     renderAllMcqs();
-  });
-
-  // ==================== TAB 2: PREVIOUS EXAMS ====================
-  function getPastPaperQuestions() {
-    if (state.pastPaper === "all") {
-      const combined = [];
-      ["2024", "2021A", "2021B"].forEach((key) => {
-        PAST_EXAMS[key].questionIds.forEach((qid, i) => {
-          combined.push({ key: `${key}-${i}`, examLabel: `${key} Q${i + 1}`, q: QUESTION_MAP.get(qid) });
-        });
-      });
-      return combined;
-    }
-    const paper = PAST_EXAMS[state.pastPaper];
-    return paper.questionIds.map((qid, i) => ({
-      key: `${state.pastPaper}-${i}`,
-      examLabel: `${state.pastPaper} Q${i + 1}`,
-      q: QUESTION_MAP.get(qid)
-    }));
-  }
-
-  function renderPastExams() {
-    const banner = document.getElementById("pastExamBanner");
-    const list = document.getElementById("pastExamList");
-    const footer = document.getElementById("pastExamFooter");
-    const items = getPastPaperQuestions();
-
-    const meta =
-      state.pastPaper === "all"
-        ? { title: "All Previous Exam Papers Combined (26 MCQs)", subtitle: "2024 Dec (6) + 2021 Model A (10) + 2021 Model B (10)", marksPerQ: 0.5 }
-        : PAST_EXAMS[state.pastPaper];
-
-    let correctCount = 0;
-    if (state.pastSubmitted) {
-      items.forEach((item) => {
-        const sel = state.pastSelections[item.key] || new Set();
-        if (setsEqual(sel, item.q.answers)) correctCount++;
-      });
-      const marks = (correctCount * meta.marksPerQ).toFixed(1);
-      const maxMarks = (items.length * meta.marksPerQ).toFixed(1);
-      banner.className = `exam-banner result-banner ${correctCount === items.length ? "perfect" : ""}`;
-      banner.innerHTML = `
-        <span><strong>${escapeHtml(meta.title)}</strong> &mdash; Graded Result</span>
-        <span><strong>${correctCount} / ${items.length}</strong> correct &middot; <strong>${marks} / ${maxMarks} marks</strong></span>
-      `;
-    } else {
-      const answered = items.filter((it) => state.pastSelections[it.key] && state.pastSelections[it.key].size > 0).length;
-      banner.className = "exam-banner";
-      banner.innerHTML = `
-        <span><strong>${escapeHtml(meta.title)}</strong> &mdash; ${escapeHtml(meta.subtitle)}</span>
-        <span>${answered} / ${items.length} answered</span>
-      `;
-    }
-
-    list.innerHTML = "";
-    items.forEach((item, idx) => {
-      const q = item.q;
-      const sel = state.pastSelections[item.key] || new Set();
-      const card = buildQuestionCard({
-        index: idx + 1,
-        stem: q.stem,
-        options: q.options,
-        correctIndices: q.answers,
-        chapter: q.chapter,
-        exams: [item.examLabel],
-        ref: q.ref,
-        isInverted: false,
-        selectedSet: sel,
-        revealed: state.pastSubmitted,
-        showInvertedTag: false,
-        onSelectOption: (optIdx, isMulti) => {
-          if (state.pastSubmitted) return;
-          if (!state.pastSelections[item.key]) state.pastSelections[item.key] = new Set();
-          if (isMulti) {
-            if (state.pastSelections[item.key].has(optIdx)) state.pastSelections[item.key].delete(optIdx);
-            else state.pastSelections[item.key].add(optIdx);
-          } else {
-            state.pastSelections[item.key] = new Set([optIdx]);
-          }
-          renderPastExams();
-        }
-      });
-      list.appendChild(card);
-    });
-
-    if (!state.pastSubmitted) {
-      footer.innerHTML = `
-        <span class="q-note">Answer all ${items.length} questions, then submit to grade against Prof. Abdelazim's key.</span>
-        <div class="toolbar-right">
-          <button type="button" class="btn-ghost" id="clearPastBtn">Clear</button>
-          <button type="button" class="btn-primary" id="submitPastBtn">Submit &amp; Grade Paper</button>
-        </div>
-      `;
-      document.getElementById("submitPastBtn").addEventListener("click", () => {
-        state.pastSubmitted = true;
-        renderPastExams();
-        banner.scrollIntoView({ behavior: "smooth", block: "center" });
-      });
-      document.getElementById("clearPastBtn").addEventListener("click", () => {
-        state.pastSelections = {};
-        renderPastExams();
-      });
-    } else {
-      footer.innerHTML = `
-        <span class="q-note">Review any red options above, then retake or switch to another past paper.</span>
-        <button type="button" class="btn-primary" id="retakePastBtn">Retake This Paper</button>
-      `;
-      document.getElementById("retakePastBtn").addEventListener("click", () => {
-        state.pastSelections = {};
-        state.pastSubmitted = false;
-        renderPastExams();
-      });
-    }
-  }
-
-  document.querySelectorAll("#examPaperTabs .seg-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.pastPaper = btn.dataset.exam;
-      state.pastSelections = {};
-      state.pastSubmitted = false;
-      document.querySelectorAll("#examPaperTabs .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
-      renderPastExams();
-    });
   });
 
   // ==================== TAB 3: EXAM SIMULATOR (RANDOMIZED & INVERTED) ====================
@@ -781,21 +656,30 @@
     filtered.forEach((ex) => {
       const hidden = Boolean(state.exHidden[ex.id]);
       const mastered = Boolean(state.exMastered[ex.id]);
-      const tierCls = ex.tier === 1 ? "tag-inv" : ex.tier === 2 ? "tag-multi" : "tag-exam";
+      const tierCls = ex.tier === 1 ? "tag-final" : ex.tier === 2 ? "tag-multi" : "tag-exam";
+      const sourceNote = ex.tier === 1
+        ? "Appeared in a previous final"
+        : ex.tier === 2
+          ? "Highlighted in lectures — not confirmed on a final"
+          : "Earlier non-final exam — optional";
+      const pastYears = ex.pastFinalYears?.length ? ex.pastFinalYears.join(", ") : "";
+      const shortSource = pastYears ? `Finals: ${pastYears}` : ex.tier === 2 ? "Lecture evidence" : "Non-final exam evidence";
 
       const card = document.createElement("article");
       card.className = `ex-card ${mastered ? "mastered" : ""}`;
       card.innerHTML = `
         <div class="ex-head">
           <div>
-            <p class="ex-prompt">${escapeHtml(ex.prompt)}</p>
-            <span class="ex-ref">${escapeHtml(ex.ref)}</span>
+            <div class="ex-id"> ${escapeHtml(ex.id)} · Chapter ${escapeHtml(ex.chapter || "?")}</div>
+            <p class="ex-prompt">${escapeHtml(ex.heading || ex.prompt)}</p>
+            <span class="ex-ref">${escapeHtml(shortSource)}</span>
+            <details class="ex-sources"><summary>View exact sources</summary><p>${escapeHtml(ex.ref)}</p><p>${escapeHtml(ex.sourceConfidence || "")}</p></details>
           </div>
-          <span class="tag ${tierCls}">Tier ${ex.tier}</span>
+          <span class="tag ${tierCls}" title="${escapeHtml(sourceNote)}">${escapeHtml(ex.category || ex.tierLabel)}</span>
         </div>
         <div class="ex-body" ${hidden ? "hidden" : ""}>
           <pre class="ex-code"><code>${escapeHtml(ex.code)}</code></pre>
-          <p class="ex-answer"><strong>1-Line Explanation:</strong> ${escapeHtml(ex.answer)}</p>
+          <p class="ex-answer"><strong>Why it works:</strong> ${escapeHtml(ex.answer)}</p>
         </div>
         <div class="ex-foot">
           <button type="button" class="btn-secondary toggle-ex-btn">${hidden ? "Reveal Answer" : "Hide Answer"}</button>
@@ -847,7 +731,6 @@
   // Initial render
   updateGlobalProgress();
   renderAllMcqs();
-  renderPastExams();
   renderFinalExams();
   generateSimExam();
   renderGiveExamples();

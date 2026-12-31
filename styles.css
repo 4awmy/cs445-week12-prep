@@ -772,3 +772,31 @@ code, pre {
   .toolbar-right { width: 100%; }
   .panel-head h2 { font-size: 1.65rem; }
 }
+
+/* Final-exam evidence and Give-an-Example clarity */
+.tag-final {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+.ex-id {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .035em;
+  color: var(--ink-muted);
+  margin-bottom: 5px;
+}
+.ex-sources {
+  margin-top: 8px;
+  max-width: 72ch;
+  font-size: 0.77rem;
+  color: var(--ink-muted);
+}
+.ex-sources summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.ex-sources p { line-height: 1.55; overflow-wrap: anywhere; margin: 7px 0; }
+.ex-head > .tag { flex-shrink: 0; }
+@media (max-width: 650px) {
+  .ex-head { flex-wrap: wrap; }
+  .ex-head > .tag { order: -1; }
+}
