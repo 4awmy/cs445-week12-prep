@@ -1,4 +1,5 @@
-// Professor-aligned GE-01–GE-27 study cards. Source: FINAL_GIVE_AN_EXAMPLE_PROFESSOR_ALIGNED.md
+// All 27 professor-aligned study topics based on FINAL_GIVE_AN_EXAMPLE_PROFESSOR_ALIGNED.md.
+// Minimal technical corrections preserve the professor's intended examples.
 const PROFESSOR_EXAMPLES = [
   {
     "id": "GE-01",
@@ -6,8 +7,8 @@ const PROFESSOR_EXAMPLES = [
     "tierLabel": "Historical Final",
     "prompt": "GE-01 — Assignment as an Operand and as a Binary Operator",
     "ref": "2012 Jun CS345 Q4(b)(iv); 2017 Jan CS345 Q2(a)(ii) (p. 2, 1m); 2020 Jun CS445 Q2(b)(iv) (image4.jpg); 2021 Jan CS703 Q2(a)(iv); 2024 Jan CS703 Q2(a)(v); 2024 Dec CS445 12th Wk Graded Samples 1–3 (p. 3, Q2(b)(i)); *Sebesta 10e* Sec. 7.7.5 (p. 339).",
-    "code": "// In C:\n  char c;\n  while ((c = getchar()) != EOF) { }   // assignment used as an operand of '!='\n  sum = count = 0;                     // '=' used as a binary operator (if full variant asked)",
-    "answer": "In C, `=` is a binary operator that assigns the right operand to the left operand and yields the assigned value so it can act as an operand in `!=`.",
+    "code": "// In C:\n  int c;\n  while ((c = getchar()) != EOF) { }   // assignment used as an operand of '!='\n  sum = count = 0;                     // '=' used as a binary operator (if full variant asked)",
+    "answer": "In C, `=` is a binary operator that assigns the right operand to the left operand and yields the assigned value so it can act as an operand in `!=`. Use int rather than char for getchar() so EOF can be distinguished.",
     "sourceConfidence": "Graded answer *(+ Reconstructed textbook answer for the binary-operator half)*."
   },
   {
@@ -26,7 +27,7 @@ const PROFESSOR_EXAMPLES = [
     "tierLabel": "Historical Final",
     "prompt": "GE-03 — Difference Between Scope and Lifetime of a Variable",
     "ref": "2012 Jun CS345 Q4(b)(iii); 2017 Jan CS345 Q2(a)(i) (p. 2, 1m); 2020 Jun CS445 Q2(b)(iii) (image4.jpg); 2021 Jan CS703 Q2(a)(iii); 2024-2025 Midterm Model Answer Scan (p. 2, Q2(c)(iii)); 2024 Fall 7th Wk Samples 1–3 (p. 4, Q2(b)(iv)); 2015 & 2016 7th Wk Q2(a)(ii); *Sebesta 10e* Sec. 5.6 (pp. 229–230).",
-    "code": "void main() {\n      int x, y;          // x, y are visible (in scope) AND alive (in lifetime)\n      swap(&x, &y);      // while swap() executes, x & y are still ALIVE\n  }\n  void swap(int a, int b) {\n      // x, y are NOT visible here (out of scope), yet their lifetime continues!\n  }",
+    "code": "void swap(int *a, int *b) { /* x and y are not visible here */ }\nint main(void) {\n    int x = 1, y = 2;       // x/y in scope and alive\n    swap(&x, &y);           // x/y remain alive during swap\n    return 0;\n}",
     "answer": "Scope is the program region where `x, y` are visible (only inside `main`), whereas lifetime is the time they stay bound to memory (still alive during `swap` even though out of scope).",
     "sourceConfidence": "Official model answer + Graded answer."
   },
@@ -77,7 +78,7 @@ const PROFESSOR_EXAMPLES = [
     "prompt": "GE-08 — Deep Access vs. Shallow Access, Static Chain, and Dynamic Scoping Speed",
     "ref": "2016 Jun CS345 Q2(b); 2020 Jun CS445 Q4(a) (image2.jpg); 2014 Jan CS703 Q1(b)–(c) (p. 5); Ch 10 - Week 11 - Implementing Subprograms.ppt Slides 34–35; *Sebesta 10e* Sec. 10.6 (pp. 462–466).",
     "code": "void main() { int v, u; sub1(); }\n  void sub1() { int v, w; sub2(); }\n  void sub2() { int w, x; sub3(); }\n  void sub3() { int x, z; x = u + v; }  // deep access searches ARIs by name down dynamic chain",
-    "answer": "",
+    "answer": "Deep access searches active activation records for the requested name; shallow access maintains per-name stacks. Static chains follow lexically known static links with compile-time chain offsets, generally avoiding dynamic-scoping name searches.",
     "sourceConfidence": "Lecture example + Reconstructed textbook answer."
   },
   {
@@ -117,7 +118,7 @@ const PROFESSOR_EXAMPLES = [
     "prompt": "GE-12 — Referential Transparency",
     "ref": "2025 Jan CS445 Q3(a)(ii) (1m); 2023 Fall 12th Wk Model G Q2(b)(v) (p. 3); 2024-2025 Midterm Model Answer Scan (p. 2, Q2(c)(v)); Ch 07 - Voice 020 [28:38]; *Sebesta 10e* Sec. 7.2.2.2 (p. 327).",
     "code": "r1 = (a + f(a)) * (b - f(a));\n  T = f(a);\n  r2 = (a + T) * (b - T);  // if f has no side effects, r1 == r2 (referentially transparent)",
-    "answer": "A program is referentially transparent if any two expressions with the same value (`f(a)` and `T`) can be substituted for each other without changing program behavior (which holds only when `f` has no side effects).",
+    "answer": "A program is referentially transparent if any two expressions with the same value (`f(a)` and `T`) can be substituted for each other without changing program behavior (which holds only when `f` has no side effects). This requires a stable result for the same inputs as well as no observable side effects.",
     "sourceConfidence": "Official model answer + Lecture example."
   },
   {
