@@ -1,7 +1,6 @@
-// Verified in-scope MCQ appearances from original final exams: 44 questions, six papers.
-// Undergraduate 2017/2020 checked against the original scan pages; 2025 and
-// postgraduate canonical option order may differ from scanned papers. 2014 incomplete.
-// Postgraduate items beyond Ch. 11 are intentionally excluded.
+// Historical final MCQ appearances (44 in-scope prompts from six available finals).
+// Excludes out-of-scope postgraduate questions; 2014 paper remains incomplete.
+// Canonical bank option order is retained for some 2021, 2024, 2025 repetitions.
 const FINAL_EXAM_MCQ_PAPERS = {
   "2025-UG": {
     "name": "January 2025 · Undergraduate",
@@ -400,7 +399,7 @@ const FINAL_EXAM_MCQ_PAPERS = {
           3
         ],
         "ref": "2017 Jan CS345 Q1 #1 · Original final scan",
-        "keyNote": "2017 final explicitly checks Perl; older Master Bank question has different options and a questionable answer key."
+        "keyNote": "Original final confirms Perl as valid conditional assignment target. The Master Bank has a different answer key and different options; use this actual past-paper answer."
       },
       {
         "id": "final-2017-UG-2",
@@ -409,17 +408,17 @@ const FINAL_EXAM_MCQ_PAPERS = {
         "chapter": "7",
         "stem": "Which of the following statements are true?",
         "options": [
-          "User-defined operator overloading can aid readability",
-          "User-defined operator overloading can be detrimental to readability",
+          "A widening conversion is always safe",
           "A narrowing conversion is always safe",
-          "A widening conversion is always safe"
+          "User-defined operator overloading can aid readability",
+          "User-defined operator overloading can be detrimental to readability"
         ],
         "answers": [
-          1,
+          2,
           3
         ],
         "ref": "2017 Jan CS345 Q1 #2 · Master MCQ Bank Ch. 7 #5 (p. 5)",
-        "keyNote": null
+        "keyNote": "2017 final options C and D are the two accepted concepts; the generic bank uses different wording and its marked key is disputed."
       },
       {
         "id": "final-2017-UG-3",
@@ -756,11 +755,10 @@ const FINAL_EXAM_MCQ_PAPERS = {
         ],
         "answers": [
           0,
-          1,
           2
         ],
         "ref": "2021 Jan CS703 Q1 #10 · Master MCQ Bank Ch. 10 #5 (p. 8)",
-        "keyNote": "The question asks for TWO implementation methods; the PDF highlights three choices. Review against deep access and shallow access."
+        "keyNote": "Two dynamic scoping implementations are shallow access and deep access. Source Master Bank highlighted shallow binding too, which is a different referencing-environment binding strategy."
       }
     ]
   },
@@ -802,7 +800,7 @@ const FINAL_EXAM_MCQ_PAPERS = {
           2
         ],
         "ref": "2014 Jan CS703 Q2 #2 · Master MCQ Bank Ch. 6 #14 (p. 5)",
-        "keyNote": null
+        "keyNote": "2014 printed MCQ is NOT primary design issue. The scan displays handwritten ticks that are not necessarily the official correct key; the bank considers 'Can pointers point to other pointers?' the non-design issue."
       },
       {
         "id": "final-2014-PG-3",
