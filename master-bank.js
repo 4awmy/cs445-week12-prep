@@ -1,7 +1,5 @@
-// Complete Chapter 5-11 MCQ Master Bank (84 questions).
-// Extracted from 'Master MCQ Bank (With Answers - 15p).pdf', 15 pages.
-// pdfAnswers retains the PDF's red-highlighted key. When the professor's later lecture
-// contradicts it, answers uses the later source and keyNote explains the discrepancy.
+// Complete 84-question Master MCQ Bank (Ch. 5-11), with historical-final appearances.
+// Labels are matched against the original exam question stems, not guessed from topics.
 const MASTER_MCQ_BANK = [
   {
     "id": "m5-1",
@@ -22,7 +20,8 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       1,
       3
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m5-2",
@@ -44,7 +43,8 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       1,
       2
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m5-3",
@@ -65,7 +65,8 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       0,
       1
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m5-4",
@@ -86,7 +87,8 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       1,
       2
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m5-5",
@@ -107,7 +109,8 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       1,
       2
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m5-6",
@@ -128,7 +131,8 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       0,
       2
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m5-7",
@@ -147,7 +151,8 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       0
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m5-8",
@@ -166,6 +171,10 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       0
+    ],
+    "finalAppearances": [
+      "2025 UG Q1",
+      "2017 UG Q9"
     ]
   },
   {
@@ -187,7 +196,8 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       0,
       1
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m5-10",
@@ -208,7 +218,8 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       1,
       2
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m5-11",
@@ -227,7 +238,8 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       1
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m5-12",
@@ -246,7 +258,8 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       3
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m5-13",
@@ -265,6 +278,9 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       3
+    ],
+    "finalAppearances": [
+      "2025 UG Q2"
     ]
   },
   {
@@ -284,7 +300,8 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       0
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m6-2",
@@ -305,6 +322,9 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       2,
       3
+    ],
+    "finalAppearances": [
+      "2020 UG Q1"
     ]
   },
   {
@@ -324,7 +344,8 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       3
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m6-4",
@@ -345,7 +366,8 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       1,
       2
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m6-5",
@@ -364,7 +386,8 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       1
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m6-6",
@@ -383,6 +406,10 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       2
+    ],
+    "finalAppearances": [
+      "2020 UG Q2",
+      "2014 PG Q1"
     ]
   },
   {
@@ -402,7 +429,8 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       1
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m6-8",
@@ -421,7 +449,8 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       0
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m6-9",
@@ -440,6 +469,9 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       2
+    ],
+    "finalAppearances": [
+      "2020 UG Q3"
     ]
   },
   {
@@ -461,7 +493,8 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       4
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m6-11",
@@ -482,7 +515,8 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       1,
       3
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m6-12",
@@ -501,7 +535,8 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       0
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m6-13",
@@ -522,7 +557,8 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       5
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m6-14",
@@ -541,6 +577,10 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       2
+    ],
+    "finalAppearances": [
+      "2025 UG Q3",
+      "2014 PG Q2"
     ]
   },
   {
@@ -564,7 +604,8 @@ const MASTER_MCQ_BANK = [
       1,
       2,
       3
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m7-1",
@@ -583,6 +624,10 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       0
+    ],
+    "finalAppearances": [
+      "2020 UG Q4",
+      "2017 UG Q4"
     ]
   },
   {
@@ -604,7 +649,8 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       0,
       2
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m7-3",
@@ -625,6 +671,9 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       2,
       3
+    ],
+    "finalAppearances": [
+      "2017 UG Q7"
     ]
   },
   {
@@ -646,6 +695,10 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       0,
       2
+    ],
+    "finalAppearances": [
+      "2020 UG Q5",
+      "2017 UG Q5"
     ]
   },
   {
@@ -667,6 +720,9 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       1,
       3
+    ],
+    "finalAppearances": [
+      "2017 UG Q2"
     ]
   },
   {
@@ -686,7 +742,8 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       3
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m7-7",
@@ -710,6 +767,9 @@ const MASTER_MCQ_BANK = [
       1,
       2,
       3
+    ],
+    "finalAppearances": [
+      "2014 PG Q3"
     ]
   },
   {
@@ -732,6 +792,9 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       0,
       1
+    ],
+    "finalAppearances": [
+      "2017 UG Q1"
     ]
   },
   {
@@ -751,7 +814,8 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       3
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m8-2",
@@ -770,6 +834,10 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       3
+    ],
+    "finalAppearances": [
+      "2017 UG Q3",
+      "2024 PG Q10"
     ]
   },
   {
@@ -789,7 +857,8 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       3
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m8-4",
@@ -808,7 +877,8 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       1
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m8-5",
@@ -827,7 +897,8 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       0
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m8-6",
@@ -846,6 +917,10 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       1
+    ],
+    "finalAppearances": [
+      "2025 UG Q7",
+      "2024 PG Q2"
     ]
   },
   {
@@ -865,7 +940,8 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       3
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m8-8",
@@ -886,7 +962,8 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       0,
       1
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m8-9",
@@ -907,6 +984,9 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       2,
       3
+    ],
+    "finalAppearances": [
+      "2025 UG Q5"
     ]
   },
   {
@@ -930,7 +1010,8 @@ const MASTER_MCQ_BANK = [
       0,
       1,
       3
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m9-1",
@@ -949,7 +1030,8 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       3
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m9-2",
@@ -970,7 +1052,8 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       1,
       2
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m9-3",
@@ -989,6 +1072,10 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       3
+    ],
+    "finalAppearances": [
+      "2024 PG Q8",
+      "2021 PG Q8"
     ]
   },
   {
@@ -1008,6 +1095,10 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       1
+    ],
+    "finalAppearances": [
+      "2025 UG Q4",
+      "2017 UG Q8"
     ]
   },
   {
@@ -1027,7 +1118,8 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       3
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m9-6",
@@ -1046,6 +1138,11 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       2
+    ],
+    "finalAppearances": [
+      "2020 UG Q6",
+      "2017 UG Q10",
+      "2014 PG Q4"
     ]
   },
   {
@@ -1067,6 +1164,9 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       2,
       3
+    ],
+    "finalAppearances": [
+      "2020 UG Q7"
     ]
   },
   {
@@ -1088,7 +1188,8 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       0,
       3
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m9-9",
@@ -1109,7 +1210,8 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       0,
       2
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m9-10",
@@ -1130,7 +1232,8 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       2,
       3
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m9-11",
@@ -1149,6 +1252,10 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       3
+    ],
+    "finalAppearances": [
+      "2024 PG Q9",
+      "2021 PG Q9"
     ]
   },
   {
@@ -1170,7 +1277,8 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       2,
       3
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m9-13",
@@ -1189,7 +1297,8 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       3
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m9-14",
@@ -1210,7 +1319,8 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       0,
       2
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m9-15",
@@ -1231,6 +1341,9 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       0,
       3
+    ],
+    "finalAppearances": [
+      "2020 UG Q8"
     ]
   },
   {
@@ -1252,7 +1365,8 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       2,
       3
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m9-17",
@@ -1270,6 +1384,9 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       1
+    ],
+    "finalAppearances": [
+      "2025 UG Q10"
     ]
   },
   {
@@ -1289,7 +1406,8 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       2
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m10-2",
@@ -1308,6 +1426,9 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       1
+    ],
+    "finalAppearances": [
+      "2020 UG Q9"
     ]
   },
   {
@@ -1327,7 +1448,8 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       2
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m10-4",
@@ -1346,6 +1468,10 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       3
+    ],
+    "finalAppearances": [
+      "2020 UG Q10",
+      "2017 UG Q6"
     ]
   },
   {
@@ -1370,6 +1496,9 @@ const MASTER_MCQ_BANK = [
       0,
       1,
       2
+    ],
+    "finalAppearances": [
+      "2021 PG Q10"
     ]
   },
   {
@@ -1389,7 +1518,8 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       1
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m10-7",
@@ -1410,6 +1540,9 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       1,
       3
+    ],
+    "finalAppearances": [
+      "2025 UG Q9"
     ]
   },
   {
@@ -1431,7 +1564,8 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       0,
       2
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m11-1",
@@ -1451,7 +1585,8 @@ const MASTER_MCQ_BANK = [
     "keyNote": "The PDF marks Ada 95 as lacking single-type encapsulation; Ada packages support ADTs. Treat this source key with caution.",
     "pdfAnswers": [
       2
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m11-2",
@@ -1471,6 +1606,9 @@ const MASTER_MCQ_BANK = [
     "keyNote": "The PDF highlights B, but the 29 Dec 2026 professor lecture explicitly states 'limited private' has NO built-in operations, which corresponds to D.",
     "pdfAnswers": [
       1
+    ],
+    "finalAppearances": [
+      "2025 UG Q8"
     ]
   },
   {
@@ -1494,7 +1632,8 @@ const MASTER_MCQ_BANK = [
       1,
       2,
       3
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m11-4",
@@ -1513,6 +1652,11 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       0
+    ],
+    "finalAppearances": [
+      "2025 UG Q6",
+      "2024 PG Q1",
+      "2021 PG Q1"
     ]
   },
   {
@@ -1532,7 +1676,8 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       1
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m11-6",
@@ -1556,7 +1701,8 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       0,
       2
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m11-7",
@@ -1577,7 +1723,8 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       1,
       2
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m11-8",
@@ -1598,6 +1745,9 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       1,
       2
+    ],
+    "finalAppearances": [
+      "2021 PG Q2"
     ]
   },
   {
@@ -1619,7 +1769,8 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       2,
       3
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m11-10",
@@ -1642,7 +1793,8 @@ const MASTER_MCQ_BANK = [
       0,
       1,
       2
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m11-11",
@@ -1661,7 +1813,8 @@ const MASTER_MCQ_BANK = [
     "exams": [],
     "pdfAnswers": [
       0
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m11-12",
@@ -1682,7 +1835,8 @@ const MASTER_MCQ_BANK = [
     "pdfAnswers": [
       1,
       3
-    ]
+    ],
+    "finalAppearances": []
   },
   {
     "id": "m11-13",
@@ -1705,6 +1859,7 @@ const MASTER_MCQ_BANK = [
       0,
       1,
       3
-    ]
+    ],
+    "finalAppearances": []
   }
 ];
