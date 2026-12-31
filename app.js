@@ -14,7 +14,7 @@
     allSearch: "",
     allShuffleSeed: 0,
     allSelections: {}, // id -> Set(optionIndex in displayed order)
-    allChecked: Object.fromEntries(Object.entries(saved.allChecked || {}).filter(([id]) => saved.keyRevision === 3 || !["m10-5", "m11-2", "m11-6", "m11-10", "m11-13", "m5-11"].includes(id))), // id -> { correct: bool }
+    allChecked: {}, // fresh practice session
     allOrders: {}, // id -> array of original option indices
 
     // Tab 3: Exam Simulator
@@ -133,7 +133,7 @@
     onSelectOption,
     onCheckMulti
   }) {
-    const isMulti = correctIndices.length > 1;
+    const isMulti = true; // select any number of options
     const card = document.createElement("article");
     card.className = "q-card";
 
@@ -147,7 +147,7 @@
     if (sourceId) tags.push(`<span class="tag tag-id">${escapeHtml(sourceId)}</span>`);
     tags.push(`<span class="tag tag-ch">Ch. ${escapeHtml(chapter)}</span>`);
     if (isMulti) {
-      tags.push(`<span class="tag tag-multi">Select ${correctIndices.length}</span>`);
+      tags.push(`<span class="tag tag-multi">Select all that apply</span>`);
     }
     const examTags = (exams || []).map(ex => typeof ex === "string"
       ? `<span class="tag tag-exam">${escapeHtml(ex)}</span>`
@@ -191,7 +191,7 @@
     if (!revealed && isMulti && onCheckMulti) {
       footerHtml = `
         <div class="q-actions">
-          <span class="q-note">Checkbox question: select all correct options (${correctIndices.length}) then check.</span>
+          <span class="q-note">Select all correct options, then check.</span>
           <button type="button" class="btn-primary check-multi-btn" ${!selectedSet || selectedSet.size === 0 ? "disabled" : ""}>Check Answer</button>
         </div>
       `;
