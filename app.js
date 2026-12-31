@@ -35,6 +35,11 @@
     simTimerId: null,
     simSecondsLeft: 600,
 
+    // Past final exam MCQs (separate from the older 12th-week papers)
+    finalPaper: "2025-UG",
+    finalSelections: {},
+    finalSubmitted: false,
+
     // Tab 4: Give an Example
     exTier: "all",
     exHidden: {}, // id -> bool
@@ -95,7 +100,7 @@
     const masteredEx = Object.values(state.exMastered).filter(Boolean).length;
     const el = document.getElementById("globalProgressText");
     if (el) {
-      el.textContent = `${masteredMcqs} / ${FINAL_MCQ_BANK.length} Final MCQs · ${masteredEx} / ${GIVE_EXAMPLES.length} Examples`;
+      el.textContent = `${masteredMcqs} / ${FINAL_MCQ_BANK.length} Final MCQs · ${masteredEx} / ${PROFESSOR_EXAMPLES.length} Examples`;
     }
   }
 
@@ -692,10 +697,85 @@
     startSimTimer();
   });
 
+  // ==================== PAST FINAL EXAMS (2014–2025) ====================
+  function getFinalQuestions() {
+    if (state.finalPaper === "all") {
+      return Object.values(FINAL_EXAM_MCQ_PAPERS).flatMap(p => p.questions);
+    }
+    return FINAL_EXAM_MCQ_PAPERS[state.finalPaper].questions;
+  }
+
+  function renderFinalExams() {
+    const list = document.getElementById("finalExamMcqList");
+    const status = document.getElementById("finalExamMcqStatus");
+    if (!list || !status) return;
+    const questions = getFinalQuestions();
+    let correct = 0;
+    let attempted = 0;
+    for (const q of questions) {
+      const selected = state.finalSelections[q.id];
+      if (selected && selected.size > 0) {
+        attempted++;
+        if (setsEqual(selected, q.answers)) correct++;
+      }
+    }
+    const examName = state.finalPaper === "all" ? "All available in-scope finals" : FINAL_EXAM_MCQ_PAPERS[state.finalPaper].name;
+    status.textContent = state.finalSubmitted
+      ? `${examName} · Score: ${correct}/${questions.length} (1 mark each; checkboxes all-or-nothing)`
+      : `${examName} · ${attempted}/${questions.length} answered · ${questions.length} verified in-scope appearances`;
+    list.innerHTML = "";
+    for (let i = 0; i < questions.length; i++) {
+      const q = questions[i];
+      const selected = state.finalSelections[q.id] || new Set();
+      const card = buildQuestionCard({
+        index: q.number,
+        stem: q.stem,
+        options: q.options,
+        correctIndices: q.answers,
+        chapter: q.chapter,
+        exams: [q.paper, `Q${q.number}`],
+        ref: q.keyNote ? `${q.ref} | KEY CAUTION: ${q.keyNote}` : q.ref,
+        isInverted: false,
+        selectedSet: selected,
+        revealed: state.finalSubmitted,
+        showInvertedTag: false,
+        onSelectOption: (idx, multi) => {
+          if (state.finalSubmitted) return;
+          if (!state.finalSelections[q.id]) state.finalSelections[q.id] = new Set();
+          if (multi) {
+            if (state.finalSelections[q.id].has(idx)) state.finalSelections[q.id].delete(idx);
+            else state.finalSelections[q.id].add(idx);
+          } else {
+            state.finalSelections[q.id] = new Set([idx]);
+          }
+          renderFinalExams();
+        },
+        onCheckMulti: null
+      });
+      list.appendChild(card);
+    }
+  }
+
+  document.getElementById("finalPaperSelector")?.addEventListener("change", e => {
+    state.finalPaper = e.target.value;
+    state.finalSubmitted = false;
+    state.finalSelections = {};
+    renderFinalExams();
+  });
+  document.getElementById("submitFinalMcqs")?.addEventListener("click", () => {
+    state.finalSubmitted = true;
+    renderFinalExams();
+  });
+  document.getElementById("resetFinalMcqs")?.addEventListener("click", () => {
+    state.finalSelections = {};
+    state.finalSubmitted = false;
+    renderFinalExams();
+  });
+
   // ==================== TAB 4: GIVE AN EXAMPLE ====================
   function renderGiveExamples() {
     const list = document.getElementById("exampleList");
-    const filtered = GIVE_EXAMPLES.filter((ex) => state.exTier === "all" || String(ex.tier) === state.exTier);
+    const filtered = PROFESSOR_EXAMPLES.filter((ex) => state.exTier === "all" || String(ex.tier) === state.exTier);
 
     list.innerHTML = "";
     filtered.forEach((ex) => {
@@ -751,7 +831,7 @@
 
   document.getElementById("toggleAllExamplesBtn").addEventListener("click", (e) => {
     state.exAllHidden = !state.exAllHidden;
-    GIVE_EXAMPLES.forEach((ex) => {
+    PROFESSOR_EXAMPLES.forEach((ex) => {
       state.exHidden[ex.id] = state.exAllHidden;
     });
     e.target.textContent = state.exAllHidden ? "Reveal All Answers" : "Hide All Answers";
@@ -768,6 +848,7 @@
   updateGlobalProgress();
   renderAllMcqs();
   renderPastExams();
+  renderFinalExams();
   generateSimExam();
   renderGiveExamples();
 })();
