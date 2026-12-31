@@ -1,5 +1,4 @@
-// Complete 84-question Master MCQ Bank (Ch. 5-11), with historical-final appearances.
-// Labels are matched against the original exam question stems, not guessed from topics.
+// 84 questions, transcribed from the red answer markings in Master MCQ Bank (With Answers - 15p), Ch. 5–11.
 const MASTER_MCQ_BANK = [
   {
     "id": "m5-1",
@@ -15,13 +14,17 @@ const MASTER_MCQ_BANK = [
       1,
       3
     ],
-    "ref": "Master MCQ Bank Ch. 5 #1 (p. 3)",
+    "ref": "Master MCQ Bank · Ch. 5 Q1 · PDF p. 3",
     "exams": [],
     "pdfAnswers": [
       1,
       3
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      3
+    ],
+    "finalRefs": []
   },
   {
     "id": "m5-2",
@@ -37,14 +40,18 @@ const MASTER_MCQ_BANK = [
       1,
       2
     ],
-    "ref": "Master MCQ Bank Ch. 5 #2 (p. 3)",
+    "ref": "Master MCQ Bank · Ch. 5 Q2 · PDF p. 3",
     "exams": [],
     "keyNote": "The PDF highlights C# and Fortran. Fortran is normally case-insensitive, while C++ is case-sensitive; verify the professor's expected key.",
     "pdfAnswers": [
       1,
       2
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      3
+    ],
+    "finalRefs": []
   },
   {
     "id": "m5-3",
@@ -60,13 +67,17 @@ const MASTER_MCQ_BANK = [
       0,
       1
     ],
-    "ref": "Master MCQ Bank Ch. 5 #3 (p. 3)",
+    "ref": "Master MCQ Bank · Ch. 5 Q3 · PDF p. 3",
     "exams": [],
     "pdfAnswers": [
       0,
       1
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      3
+    ],
+    "finalRefs": []
   },
   {
     "id": "m5-4",
@@ -82,13 +93,18 @@ const MASTER_MCQ_BANK = [
       1,
       2
     ],
-    "ref": "Master MCQ Bank Ch. 5 #4 (p. 3)",
+    "ref": "Master MCQ Bank · Ch. 5 Q4 · PDF p. 3",
     "exams": [],
     "pdfAnswers": [
       1,
       2
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      3
+    ],
+    "keyNote": "The PDF repeats the letter C for its fourth option; the last choice is displayed as D to avoid duplicate labels.",
+    "finalRefs": []
   },
   {
     "id": "m5-5",
@@ -104,13 +120,17 @@ const MASTER_MCQ_BANK = [
       1,
       2
     ],
-    "ref": "Master MCQ Bank Ch. 5 #5 (p. 3)",
+    "ref": "Master MCQ Bank · Ch. 5 Q5 · PDF p. 3",
     "exams": [],
     "pdfAnswers": [
       1,
       2
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      3
+    ],
+    "finalRefs": []
   },
   {
     "id": "m5-6",
@@ -126,13 +146,17 @@ const MASTER_MCQ_BANK = [
       0,
       2
     ],
-    "ref": "Master MCQ Bank Ch. 5 #6 (p. 3)",
+    "ref": "Master MCQ Bank · Ch. 5 Q6 · PDF p. 3",
     "exams": [],
     "pdfAnswers": [
       0,
       2
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      3
+    ],
+    "finalRefs": []
   },
   {
     "id": "m5-7",
@@ -147,12 +171,16 @@ const MASTER_MCQ_BANK = [
     "answers": [
       0
     ],
-    "ref": "Master MCQ Bank Ch. 5 #7 (p. 3)",
+    "ref": "Master MCQ Bank · Ch. 5 Q7 · PDF p. 3",
     "exams": [],
     "pdfAnswers": [
       0
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      3
+    ],
+    "finalRefs": []
   },
   {
     "id": "m5-8",
@@ -167,7 +195,7 @@ const MASTER_MCQ_BANK = [
     "answers": [
       0
     ],
-    "ref": "Master MCQ Bank Ch. 5 #8 (p. 3)",
+    "ref": "Master MCQ Bank · Ch. 5 Q8 · PDF p. 3",
     "exams": [],
     "pdfAnswers": [
       0
@@ -175,7 +203,25 @@ const MASTER_MCQ_BANK = [
     "finalAppearances": [
       "2025 UG Q1",
       "2017 UG Q9"
-    ]
+    ],
+    "pdfPages": [
+      3
+    ],
+    "finalRefs": [
+      {
+        "paper": "2025-UG",
+        "number": 1,
+        "label": "2025 UG",
+        "variant": false
+      },
+      {
+        "paper": "2017-UG",
+        "number": 9,
+        "label": "2017 UG",
+        "variant": false
+      }
+    ],
+    "invertedStem": "Which of the following is a category of scalar variables defined by their lifetimes?"
   },
   {
     "id": "m5-9",
@@ -191,13 +237,17 @@ const MASTER_MCQ_BANK = [
       0,
       1
     ],
-    "ref": "Master MCQ Bank Ch. 5 #9 (p. 3)",
+    "ref": "Master MCQ Bank · Ch. 5 Q9 · PDF p. 3",
     "exams": [],
     "pdfAnswers": [
       0,
       1
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      3
+    ],
+    "finalRefs": []
   },
   {
     "id": "m5-10",
@@ -213,13 +263,17 @@ const MASTER_MCQ_BANK = [
       1,
       2
     ],
-    "ref": "Master MCQ Bank Ch. 5 #10 (p. 3)",
+    "ref": "Master MCQ Bank · Ch. 5 Q10 · PDF p. 3",
     "exams": [],
     "pdfAnswers": [
       1,
       2
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      3
+    ],
+    "finalRefs": []
   },
   {
     "id": "m5-11",
@@ -228,18 +282,23 @@ const MASTER_MCQ_BANK = [
     "options": [
       "Reliability",
       "Array element access is slower",
-      "Static type checking is not possible",
-      "Readability"
+      "Readability",
+      "Static type checking is not possible"
     ],
     "answers": [
       1
     ],
-    "ref": "Master MCQ Bank Ch. 5 #11 (p. 3)",
+    "ref": "Master MCQ Bank · Ch. 5 Q11 · PDF p. 3",
     "exams": [],
     "pdfAnswers": [
       1
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      3
+    ],
+    "keyNote": "The PDF prints D before C. The website now restores the printed letter ordering (C = Readability; D = Static type checking).",
+    "finalRefs": []
   },
   {
     "id": "m5-12",
@@ -254,12 +313,16 @@ const MASTER_MCQ_BANK = [
     "answers": [
       3
     ],
-    "ref": "Master MCQ Bank Ch. 5 #12 (p. 3)",
+    "ref": "Master MCQ Bank · Ch. 5 Q12 · PDF p. 3",
     "exams": [],
     "pdfAnswers": [
       3
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      3
+    ],
+    "finalRefs": []
   },
   {
     "id": "m5-13",
@@ -274,13 +337,24 @@ const MASTER_MCQ_BANK = [
     "answers": [
       3
     ],
-    "ref": "Master MCQ Bank Ch. 5 #13 (p. 3)",
+    "ref": "Master MCQ Bank · Ch. 5 Q13 · PDF p. 3",
     "exams": [],
     "pdfAnswers": [
       3
     ],
     "finalAppearances": [
       "2025 UG Q2"
+    ],
+    "pdfPages": [
+      3
+    ],
+    "finalRefs": [
+      {
+        "paper": "2025-UG",
+        "number": 2,
+        "label": "2025 UG",
+        "variant": false
+      }
     ]
   },
   {
@@ -296,12 +370,17 @@ const MASTER_MCQ_BANK = [
     "answers": [
       0
     ],
-    "ref": "Master MCQ Bank Ch. 6 #1 (p. 4)",
+    "ref": "Master MCQ Bank · Ch. 6 Q1 · PDF p. 4",
     "exams": [],
     "pdfAnswers": [
       0
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      4
+    ],
+    "finalRefs": [],
+    "invertedStem": "Which of the following is a primitive data type?"
   },
   {
     "id": "m6-2",
@@ -317,7 +396,7 @@ const MASTER_MCQ_BANK = [
       2,
       3
     ],
-    "ref": "Master MCQ Bank Ch. 6 #2 (p. 4)",
+    "ref": "Master MCQ Bank · Ch. 6 Q2 · PDF p. 4",
     "exams": [],
     "pdfAnswers": [
       2,
@@ -325,6 +404,17 @@ const MASTER_MCQ_BANK = [
     ],
     "finalAppearances": [
       "2020 UG Q1"
+    ],
+    "pdfPages": [
+      4
+    ],
+    "finalRefs": [
+      {
+        "paper": "2020-UG",
+        "number": 1,
+        "label": "2020 UG",
+        "variant": false
+      }
     ]
   },
   {
@@ -340,12 +430,17 @@ const MASTER_MCQ_BANK = [
     "answers": [
       3
     ],
-    "ref": "Master MCQ Bank Ch. 6 #3 (p. 4)",
+    "ref": "Master MCQ Bank · Ch. 6 Q3 · PDF p. 4",
     "exams": [],
     "pdfAnswers": [
       3
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      4
+    ],
+    "finalRefs": [],
+    "invertedStem": "Which of the following is used in a contemporary programming language for character strings?"
   },
   {
     "id": "m6-4",
@@ -361,13 +456,18 @@ const MASTER_MCQ_BANK = [
       1,
       2
     ],
-    "ref": "Master MCQ Bank Ch. 6 #4 (p. 4)",
+    "ref": "Master MCQ Bank · Ch. 6 Q4 · PDF p. 4",
     "exams": [],
     "pdfAnswers": [
       1,
       2
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      4
+    ],
+    "finalRefs": [],
+    "invertedStem": "Which of the following are design issues for character strings?"
   },
   {
     "id": "m6-5",
@@ -382,12 +482,16 @@ const MASTER_MCQ_BANK = [
     "answers": [
       1
     ],
-    "ref": "Master MCQ Bank Ch. 6 #5 (p. 4)",
+    "ref": "Master MCQ Bank · Ch. 6 Q5 · PDF p. 4",
     "exams": [],
     "pdfAnswers": [
       1
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      4
+    ],
+    "finalRefs": []
   },
   {
     "id": "m6-6",
@@ -402,7 +506,7 @@ const MASTER_MCQ_BANK = [
     "answers": [
       2
     ],
-    "ref": "Master MCQ Bank Ch. 6 #6 (p. 4)",
+    "ref": "Master MCQ Bank · Ch. 6 Q6 · PDF p. 4",
     "exams": [],
     "pdfAnswers": [
       2
@@ -410,7 +514,25 @@ const MASTER_MCQ_BANK = [
     "finalAppearances": [
       "2020 UG Q2",
       "2014 PG Q1"
-    ]
+    ],
+    "pdfPages": [
+      4
+    ],
+    "finalRefs": [
+      {
+        "paper": "2020-UG",
+        "number": 2,
+        "label": "2020 UG",
+        "variant": false
+      },
+      {
+        "paper": "2014-PG",
+        "number": 1,
+        "label": "2014 PG",
+        "variant": false
+      }
+    ],
+    "invertedStem": "Which of the following is a string length option for character string types?"
   },
   {
     "id": "m6-7",
@@ -425,12 +547,17 @@ const MASTER_MCQ_BANK = [
     "answers": [
       1
     ],
-    "ref": "Master MCQ Bank Ch. 6 #7 (p. 4)",
+    "ref": "Master MCQ Bank · Ch. 6 Q7 · PDF p. 4",
     "exams": [],
     "pdfAnswers": [
       1
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      4
+    ],
+    "finalRefs": [],
+    "invertedStem": "Which of the following is a primary design issue for enumeration types?"
   },
   {
     "id": "m6-8",
@@ -445,12 +572,16 @@ const MASTER_MCQ_BANK = [
     "answers": [
       0
     ],
-    "ref": "Master MCQ Bank Ch. 6 #8 (p. 4)",
+    "ref": "Master MCQ Bank · Ch. 6 Q8 · PDF p. 4",
     "exams": [],
     "pdfAnswers": [
       0
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      4
+    ],
+    "finalRefs": []
   },
   {
     "id": "m6-9",
@@ -465,14 +596,26 @@ const MASTER_MCQ_BANK = [
     "answers": [
       2
     ],
-    "ref": "Master MCQ Bank Ch. 6 #9 (p. 4)",
+    "ref": "Master MCQ Bank · Ch. 6 Q9 · PDF p. 4",
     "exams": [],
     "pdfAnswers": [
       2
     ],
     "finalAppearances": [
       "2020 UG Q3"
-    ]
+    ],
+    "pdfPages": [
+      4
+    ],
+    "finalRefs": [
+      {
+        "paper": "2020-UG",
+        "number": 3,
+        "label": "2020 UG",
+        "variant": false
+      }
+    ],
+    "invertedStem": "Which of the following is a primary design issue for arrays?"
   },
   {
     "id": "m6-10",
@@ -489,12 +632,16 @@ const MASTER_MCQ_BANK = [
     "answers": [
       4
     ],
-    "ref": "Master MCQ Bank Ch. 6 #10 (p. 4)",
+    "ref": "Master MCQ Bank · Ch. 6 Q10 · PDF p. 4",
     "exams": [],
     "pdfAnswers": [
       4
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      4
+    ],
+    "finalRefs": []
   },
   {
     "id": "m6-11",
@@ -510,13 +657,17 @@ const MASTER_MCQ_BANK = [
       1,
       3
     ],
-    "ref": "Master MCQ Bank Ch. 6 #11 (p. 4)",
+    "ref": "Master MCQ Bank · Ch. 6 Q11 · PDF p. 4",
     "exams": [],
     "pdfAnswers": [
       1,
       3
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      4
+    ],
+    "finalRefs": []
   },
   {
     "id": "m6-12",
@@ -531,12 +682,17 @@ const MASTER_MCQ_BANK = [
     "answers": [
       0
     ],
-    "ref": "Master MCQ Bank Ch. 6 #12 (p. 5)",
+    "ref": "Master MCQ Bank · Ch. 6 Q12 · PDF p. 5",
     "exams": [],
     "pdfAnswers": [
       0
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      5
+    ],
+    "finalRefs": [],
+    "invertedStem": "Which of the following is a category of arrays determined by binding to subscript ranges and bindings to storage?"
   },
   {
     "id": "m6-13",
@@ -553,12 +709,16 @@ const MASTER_MCQ_BANK = [
     "answers": [
       5
     ],
-    "ref": "Master MCQ Bank Ch. 6 #13 (p. 5)",
+    "ref": "Master MCQ Bank · Ch. 6 Q13 · PDF p. 5",
     "exams": [],
     "pdfAnswers": [
       5
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      5
+    ],
+    "finalRefs": []
   },
   {
     "id": "m6-14",
@@ -573,7 +733,7 @@ const MASTER_MCQ_BANK = [
     "answers": [
       2
     ],
-    "ref": "Master MCQ Bank Ch. 6 #14 (p. 5)",
+    "ref": "Master MCQ Bank · Ch. 6 Q14 · PDF p. 5",
     "exams": [],
     "pdfAnswers": [
       2
@@ -581,7 +741,25 @@ const MASTER_MCQ_BANK = [
     "finalAppearances": [
       "2025 UG Q3",
       "2014 PG Q2"
-    ]
+    ],
+    "pdfPages": [
+      5
+    ],
+    "finalRefs": [
+      {
+        "paper": "2025-UG",
+        "number": 3,
+        "label": "2025 UG",
+        "variant": false
+      },
+      {
+        "paper": "2014-PG",
+        "number": 2,
+        "label": "2014 PG",
+        "variant": false
+      }
+    ],
+    "invertedStem": "Which of the following is a primary design issue for pointers?"
   },
   {
     "id": "m6-15",
@@ -598,14 +776,18 @@ const MASTER_MCQ_BANK = [
       2,
       3
     ],
-    "ref": "Master MCQ Bank Ch. 6 #15 (p. 5)",
+    "ref": "Master MCQ Bank · Ch. 6 Q15 · PDF p. 5",
     "exams": [],
     "pdfAnswers": [
       1,
       2,
       3
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      5
+    ],
+    "finalRefs": []
   },
   {
     "id": "m7-1",
@@ -620,7 +802,7 @@ const MASTER_MCQ_BANK = [
     "answers": [
       0
     ],
-    "ref": "Master MCQ Bank Ch. 7 #1 (p. 5)",
+    "ref": "Master MCQ Bank · Ch. 7 Q1 · PDF p. 5",
     "exams": [],
     "pdfAnswers": [
       0
@@ -628,7 +810,25 @@ const MASTER_MCQ_BANK = [
     "finalAppearances": [
       "2020 UG Q4",
       "2017 UG Q4"
-    ]
+    ],
+    "pdfPages": [
+      5
+    ],
+    "finalRefs": [
+      {
+        "paper": "2020-UG",
+        "number": 4,
+        "label": "2020 UG",
+        "variant": false
+      },
+      {
+        "paper": "2017-UG",
+        "number": 4,
+        "label": "2017 UG",
+        "variant": false
+      }
+    ],
+    "invertedStem": "Which of the following is a primary design issue for arithmetic expressions?"
   },
   {
     "id": "m7-2",
@@ -644,13 +844,17 @@ const MASTER_MCQ_BANK = [
       0,
       2
     ],
-    "ref": "Master MCQ Bank Ch. 7 #2 (p. 5)",
+    "ref": "Master MCQ Bank · Ch. 7 Q2 · PDF p. 5",
     "exams": [],
     "pdfAnswers": [
       0,
       2
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      5
+    ],
+    "finalRefs": []
   },
   {
     "id": "m7-3",
@@ -666,7 +870,7 @@ const MASTER_MCQ_BANK = [
       2,
       3
     ],
-    "ref": "Master MCQ Bank Ch. 7 #3 (p. 5)",
+    "ref": "Master MCQ Bank · Ch. 7 Q3 · PDF p. 5",
     "exams": [],
     "pdfAnswers": [
       2,
@@ -674,6 +878,17 @@ const MASTER_MCQ_BANK = [
     ],
     "finalAppearances": [
       "2017 UG Q7"
+    ],
+    "pdfPages": [
+      5
+    ],
+    "finalRefs": [
+      {
+        "paper": "2017-UG",
+        "number": 7,
+        "label": "2017 UG",
+        "variant": true
+      }
     ]
   },
   {
@@ -690,7 +905,7 @@ const MASTER_MCQ_BANK = [
       0,
       2
     ],
-    "ref": "Master MCQ Bank Ch. 7 #4 (p. 5)",
+    "ref": "Master MCQ Bank · Ch. 7 Q4 · PDF p. 5",
     "exams": [],
     "pdfAnswers": [
       0,
@@ -699,6 +914,23 @@ const MASTER_MCQ_BANK = [
     "finalAppearances": [
       "2020 UG Q5",
       "2017 UG Q5"
+    ],
+    "pdfPages": [
+      5
+    ],
+    "finalRefs": [
+      {
+        "paper": "2020-UG",
+        "number": 5,
+        "label": "2020 UG",
+        "variant": false
+      },
+      {
+        "paper": "2017-UG",
+        "number": 5,
+        "label": "2017 UG",
+        "variant": false
+      }
     ]
   },
   {
@@ -715,7 +947,7 @@ const MASTER_MCQ_BANK = [
       1,
       3
     ],
-    "ref": "Master MCQ Bank Ch. 7 #5 (p. 5)",
+    "ref": "Master MCQ Bank · Ch. 7 Q5 · PDF p. 5",
     "exams": [],
     "pdfAnswers": [
       1,
@@ -723,6 +955,18 @@ const MASTER_MCQ_BANK = [
     ],
     "finalAppearances": [
       "2017 UG Q2"
+    ],
+    "pdfPages": [
+      5
+    ],
+    "keyNote": "The PDF marks B and D. User-defined overloading can also aid readability in some contexts; compare the source with the 2017 variant.",
+    "finalRefs": [
+      {
+        "paper": "2017-UG",
+        "number": 2,
+        "label": "2017 UG",
+        "variant": false
+      }
     ]
   },
   {
@@ -738,12 +982,16 @@ const MASTER_MCQ_BANK = [
     "answers": [
       3
     ],
-    "ref": "Master MCQ Bank Ch. 7 #6 (p. 5)",
+    "ref": "Master MCQ Bank · Ch. 7 Q6 · PDF p. 5",
     "exams": [],
     "pdfAnswers": [
       3
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      5
+    ],
+    "finalRefs": []
   },
   {
     "id": "m7-7",
@@ -760,9 +1008,9 @@ const MASTER_MCQ_BANK = [
       2,
       3
     ],
-    "ref": "Master MCQ Bank Ch. 7 #7 (p. 5)",
+    "ref": "Master MCQ Bank · Ch. 7 Q7 · PDF p. 5",
     "exams": [],
-    "keyNote": "The PDF marks C++, C and Ada, but Java also short-circuits &&/||. Ada uses 'and then'/'or else' for short-circuiting. Source key is questionable.",
+    "keyNote": "The PDF marks C++, C and Ada. Java also short-circuits &&/||; Ada short-circuit forms are and then/or else. The 2014 scan uses a different marked combination.",
     "pdfAnswers": [
       1,
       2,
@@ -770,6 +1018,17 @@ const MASTER_MCQ_BANK = [
     ],
     "finalAppearances": [
       "2014 PG Q3"
+    ],
+    "pdfPages": [
+      5
+    ],
+    "finalRefs": [
+      {
+        "paper": "2014-PG",
+        "number": 3,
+        "label": "2014 PG",
+        "variant": false
+      }
     ]
   },
   {
@@ -786,7 +1045,7 @@ const MASTER_MCQ_BANK = [
       0,
       1
     ],
-    "ref": "Master MCQ Bank Ch. 7 #8 (p. 5)",
+    "ref": "Master MCQ Bank · Ch. 7 Q8 · PDF p. 5",
     "exams": [],
     "keyNote": "The PDF marks Java and C#. Conditional assignment targets depend on language syntax; verify these choices against your lecturer's language examples.",
     "pdfAnswers": [
@@ -795,6 +1054,17 @@ const MASTER_MCQ_BANK = [
     ],
     "finalAppearances": [
       "2017 UG Q1"
+    ],
+    "pdfPages": [
+      5
+    ],
+    "finalRefs": [
+      {
+        "paper": "2017-UG",
+        "number": 1,
+        "label": "2017 UG",
+        "variant": true
+      }
     ]
   },
   {
@@ -810,12 +1080,17 @@ const MASTER_MCQ_BANK = [
     "answers": [
       3
     ],
-    "ref": "Master MCQ Bank Ch. 8 #1 (p. 6)",
+    "ref": "Master MCQ Bank · Ch. 8 Q1 · PDF p. 6",
     "exams": [],
     "pdfAnswers": [
       3
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      6
+    ],
+    "finalRefs": [],
+    "invertedStem": "Which of the following is a primary design issue for two-way selectors?"
   },
   {
     "id": "m8-2",
@@ -830,7 +1105,7 @@ const MASTER_MCQ_BANK = [
     "answers": [
       3
     ],
-    "ref": "Master MCQ Bank Ch. 8 #2 (p. 6)",
+    "ref": "Master MCQ Bank · Ch. 8 Q2 · PDF p. 6",
     "exams": [],
     "pdfAnswers": [
       3
@@ -838,6 +1113,23 @@ const MASTER_MCQ_BANK = [
     "finalAppearances": [
       "2017 UG Q3",
       "2024 PG Q10"
+    ],
+    "pdfPages": [
+      6
+    ],
+    "finalRefs": [
+      {
+        "paper": "2017-UG",
+        "number": 3,
+        "label": "2017 UG",
+        "variant": false
+      },
+      {
+        "paper": "2024-PG",
+        "number": 10,
+        "label": "2024 PG",
+        "variant": false
+      }
     ]
   },
   {
@@ -853,12 +1145,16 @@ const MASTER_MCQ_BANK = [
     "answers": [
       3
     ],
-    "ref": "Master MCQ Bank Ch. 8 #3 (p. 6)",
+    "ref": "Master MCQ Bank · Ch. 8 Q3 · PDF p. 6",
     "exams": [],
     "pdfAnswers": [
       3
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      6
+    ],
+    "finalRefs": []
   },
   {
     "id": "m8-4",
@@ -873,12 +1169,17 @@ const MASTER_MCQ_BANK = [
     "answers": [
       1
     ],
-    "ref": "Master MCQ Bank Ch. 8 #4 (p. 6)",
+    "ref": "Master MCQ Bank · Ch. 8 Q4 · PDF p. 6",
     "exams": [],
     "pdfAnswers": [
       1
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      6
+    ],
+    "finalRefs": [],
+    "invertedStem": "Which of the following is a design issue for multiple selection statements?"
   },
   {
     "id": "m8-5",
@@ -893,12 +1194,16 @@ const MASTER_MCQ_BANK = [
     "answers": [
       0
     ],
-    "ref": "Master MCQ Bank Ch. 8 #5 (p. 6)",
+    "ref": "Master MCQ Bank · Ch. 8 Q5 · PDF p. 6",
     "exams": [],
     "pdfAnswers": [
       0
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      6
+    ],
+    "finalRefs": []
   },
   {
     "id": "m8-6",
@@ -913,7 +1218,7 @@ const MASTER_MCQ_BANK = [
     "answers": [
       1
     ],
-    "ref": "Master MCQ Bank Ch. 8 #6 (p. 6)",
+    "ref": "Master MCQ Bank · Ch. 8 Q6 · PDF p. 6",
     "exams": [],
     "pdfAnswers": [
       1
@@ -921,7 +1226,25 @@ const MASTER_MCQ_BANK = [
     "finalAppearances": [
       "2025 UG Q7",
       "2024 PG Q2"
-    ]
+    ],
+    "pdfPages": [
+      6
+    ],
+    "finalRefs": [
+      {
+        "paper": "2025-UG",
+        "number": 7,
+        "label": "2025 UG",
+        "variant": false
+      },
+      {
+        "paper": "2024-PG",
+        "number": 2,
+        "label": "2024 PG",
+        "variant": false
+      }
+    ],
+    "invertedStem": "Which of the following is a primary design issue for counter-controlled loops?"
   },
   {
     "id": "m8-7",
@@ -936,12 +1259,16 @@ const MASTER_MCQ_BANK = [
     "answers": [
       3
     ],
-    "ref": "Master MCQ Bank Ch. 8 #7 (p. 6)",
+    "ref": "Master MCQ Bank · Ch. 8 Q7 · PDF p. 6",
     "exams": [],
     "pdfAnswers": [
       3
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      6
+    ],
+    "finalRefs": []
   },
   {
     "id": "m8-8",
@@ -957,13 +1284,17 @@ const MASTER_MCQ_BANK = [
       0,
       1
     ],
-    "ref": "Master MCQ Bank Ch. 8 #8 (p. 6)",
+    "ref": "Master MCQ Bank · Ch. 8 Q8 · PDF p. 6",
     "exams": [],
     "pdfAnswers": [
       0,
       1
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      6
+    ],
+    "finalRefs": []
   },
   {
     "id": "m8-9",
@@ -979,7 +1310,7 @@ const MASTER_MCQ_BANK = [
       2,
       3
     ],
-    "ref": "Master MCQ Bank Ch. 8 #9 (p. 6)",
+    "ref": "Master MCQ Bank · Ch. 8 Q9 · PDF p. 6",
     "exams": [],
     "pdfAnswers": [
       2,
@@ -987,6 +1318,17 @@ const MASTER_MCQ_BANK = [
     ],
     "finalAppearances": [
       "2025 UG Q5"
+    ],
+    "pdfPages": [
+      6
+    ],
+    "finalRefs": [
+      {
+        "paper": "2025-UG",
+        "number": 5,
+        "label": "2025 UG",
+        "variant": false
+      }
     ]
   },
   {
@@ -1004,14 +1346,18 @@ const MASTER_MCQ_BANK = [
       1,
       3
     ],
-    "ref": "Master MCQ Bank Ch. 8 #10 (p. 6)",
+    "ref": "Master MCQ Bank · Ch. 8 Q10 · PDF p. 6",
     "exams": [],
     "pdfAnswers": [
       0,
       1,
       3
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      6
+    ],
+    "finalRefs": []
   },
   {
     "id": "m9-1",
@@ -1026,12 +1372,16 @@ const MASTER_MCQ_BANK = [
     "answers": [
       3
     ],
-    "ref": "Master MCQ Bank Ch. 9 #1 (p. 7)",
+    "ref": "Master MCQ Bank · Ch. 9 Q1 · PDF p. 7",
     "exams": [],
     "pdfAnswers": [
       3
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      7
+    ],
+    "finalRefs": []
   },
   {
     "id": "m9-2",
@@ -1047,13 +1397,17 @@ const MASTER_MCQ_BANK = [
       1,
       2
     ],
-    "ref": "Master MCQ Bank Ch. 9 #2 (p. 7)",
+    "ref": "Master MCQ Bank · Ch. 9 Q2 · PDF p. 7",
     "exams": [],
     "pdfAnswers": [
       1,
       2
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      7
+    ],
+    "finalRefs": []
   },
   {
     "id": "m9-3",
@@ -1068,7 +1422,7 @@ const MASTER_MCQ_BANK = [
     "answers": [
       3
     ],
-    "ref": "Master MCQ Bank Ch. 9 #3 (p. 7)",
+    "ref": "Master MCQ Bank · Ch. 9 Q3 · PDF p. 7",
     "exams": [],
     "pdfAnswers": [
       3
@@ -1076,7 +1430,25 @@ const MASTER_MCQ_BANK = [
     "finalAppearances": [
       "2024 PG Q8",
       "2021 PG Q8"
-    ]
+    ],
+    "pdfPages": [
+      7
+    ],
+    "finalRefs": [
+      {
+        "paper": "2024-PG",
+        "number": 8,
+        "label": "2024 PG",
+        "variant": false
+      },
+      {
+        "paper": "2021-PG",
+        "number": 8,
+        "label": "2021 PG",
+        "variant": false
+      }
+    ],
+    "invertedStem": "Which of the following is a primary design issue for subprograms?"
   },
   {
     "id": "m9-4",
@@ -1091,7 +1463,7 @@ const MASTER_MCQ_BANK = [
     "answers": [
       1
     ],
-    "ref": "Master MCQ Bank Ch. 9 #4 (p. 7)",
+    "ref": "Master MCQ Bank · Ch. 9 Q4 · PDF p. 7",
     "exams": [],
     "pdfAnswers": [
       1
@@ -1099,7 +1471,25 @@ const MASTER_MCQ_BANK = [
     "finalAppearances": [
       "2025 UG Q4",
       "2017 UG Q8"
-    ]
+    ],
+    "pdfPages": [
+      7
+    ],
+    "finalRefs": [
+      {
+        "paper": "2025-UG",
+        "number": 4,
+        "label": "2025 UG",
+        "variant": false
+      },
+      {
+        "paper": "2017-UG",
+        "number": 8,
+        "label": "2017 UG",
+        "variant": false
+      }
+    ],
+    "invertedStem": "Which of the following is a disadvantage of stack-dynamic locals in subprograms?"
   },
   {
     "id": "m9-5",
@@ -1114,12 +1504,16 @@ const MASTER_MCQ_BANK = [
     "answers": [
       3
     ],
-    "ref": "Master MCQ Bank Ch. 9 #5 (p. 7)",
+    "ref": "Master MCQ Bank · Ch. 9 Q5 · PDF p. 7",
     "exams": [],
     "pdfAnswers": [
       3
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      7
+    ],
+    "finalRefs": []
   },
   {
     "id": "m9-6",
@@ -1134,7 +1528,7 @@ const MASTER_MCQ_BANK = [
     "answers": [
       2
     ],
-    "ref": "Master MCQ Bank Ch. 9 #6 (p. 7)",
+    "ref": "Master MCQ Bank · Ch. 9 Q6 · PDF p. 7",
     "exams": [],
     "pdfAnswers": [
       2
@@ -1143,7 +1537,31 @@ const MASTER_MCQ_BANK = [
       "2020 UG Q6",
       "2017 UG Q10",
       "2014 PG Q4"
-    ]
+    ],
+    "pdfPages": [
+      7
+    ],
+    "finalRefs": [
+      {
+        "paper": "2020-UG",
+        "number": 6,
+        "label": "2020 UG",
+        "variant": false
+      },
+      {
+        "paper": "2017-UG",
+        "number": 10,
+        "label": "2017 UG",
+        "variant": false
+      },
+      {
+        "paper": "2014-PG",
+        "number": 4,
+        "label": "2014 PG",
+        "variant": true
+      }
+    ],
+    "invertedStem": "Which of the following is a semantics model for parameter passing?"
   },
   {
     "id": "m9-7",
@@ -1159,7 +1577,7 @@ const MASTER_MCQ_BANK = [
       2,
       3
     ],
-    "ref": "Master MCQ Bank Ch. 9 #7 (p. 7)",
+    "ref": "Master MCQ Bank · Ch. 9 Q7 · PDF p. 7",
     "exams": [],
     "pdfAnswers": [
       2,
@@ -1167,6 +1585,17 @@ const MASTER_MCQ_BANK = [
     ],
     "finalAppearances": [
       "2020 UG Q7"
+    ],
+    "pdfPages": [
+      7
+    ],
+    "finalRefs": [
+      {
+        "paper": "2020-UG",
+        "number": 7,
+        "label": "2020 UG",
+        "variant": false
+      }
     ]
   },
   {
@@ -1183,13 +1612,17 @@ const MASTER_MCQ_BANK = [
       0,
       3
     ],
-    "ref": "Master MCQ Bank Ch. 9 #8 (p. 7)",
+    "ref": "Master MCQ Bank · Ch. 9 Q8 · PDF p. 7",
     "exams": [],
     "pdfAnswers": [
       0,
       3
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      7
+    ],
+    "finalRefs": []
   },
   {
     "id": "m9-9",
@@ -1205,13 +1638,17 @@ const MASTER_MCQ_BANK = [
       0,
       2
     ],
-    "ref": "Master MCQ Bank Ch. 9 #9 (p. 7)",
+    "ref": "Master MCQ Bank · Ch. 9 Q9 · PDF p. 7",
     "exams": [],
     "pdfAnswers": [
       0,
       2
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      7
+    ],
+    "finalRefs": []
   },
   {
     "id": "m9-10",
@@ -1227,13 +1664,17 @@ const MASTER_MCQ_BANK = [
       2,
       3
     ],
-    "ref": "Master MCQ Bank Ch. 9 #10 (p. 7)",
+    "ref": "Master MCQ Bank · Ch. 9 Q10 · PDF p. 7",
     "exams": [],
     "pdfAnswers": [
       2,
       3
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      7
+    ],
+    "finalRefs": []
   },
   {
     "id": "m9-11",
@@ -1248,7 +1689,7 @@ const MASTER_MCQ_BANK = [
     "answers": [
       3
     ],
-    "ref": "Master MCQ Bank Ch. 9 #11 (p. 7)",
+    "ref": "Master MCQ Bank · Ch. 9 Q11 · PDF p. 7",
     "exams": [],
     "pdfAnswers": [
       3
@@ -1256,7 +1697,25 @@ const MASTER_MCQ_BANK = [
     "finalAppearances": [
       "2024 PG Q9",
       "2021 PG Q9"
-    ]
+    ],
+    "pdfPages": [
+      7
+    ],
+    "finalRefs": [
+      {
+        "paper": "2024-PG",
+        "number": 9,
+        "label": "2024 PG",
+        "variant": false
+      },
+      {
+        "paper": "2021-PG",
+        "number": 9,
+        "label": "2021 PG",
+        "variant": false
+      }
+    ],
+    "invertedStem": "Which of the following is a choice for the binding of a passed subprogram to its correct referencing environment?"
   },
   {
     "id": "m9-12",
@@ -1272,13 +1731,17 @@ const MASTER_MCQ_BANK = [
       2,
       3
     ],
-    "ref": "Master MCQ Bank Ch. 9 #12 (p. 7)",
+    "ref": "Master MCQ Bank · Ch. 9 Q12 · PDF p. 7",
     "exams": [],
     "pdfAnswers": [
       2,
       3
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      7
+    ],
+    "finalRefs": []
   },
   {
     "id": "m9-13",
@@ -1293,12 +1756,16 @@ const MASTER_MCQ_BANK = [
     "answers": [
       3
     ],
-    "ref": "Master MCQ Bank Ch. 9 #13 (p. 7)",
+    "ref": "Master MCQ Bank · Ch. 9 Q13 · PDF p. 7",
     "exams": [],
     "pdfAnswers": [
       3
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      7
+    ],
+    "finalRefs": []
   },
   {
     "id": "m9-14",
@@ -1314,13 +1781,17 @@ const MASTER_MCQ_BANK = [
       0,
       2
     ],
-    "ref": "Master MCQ Bank Ch. 9 #14 (p. 7)",
+    "ref": "Master MCQ Bank · Ch. 9 Q14 · PDF p. 7",
     "exams": [],
     "pdfAnswers": [
       0,
       2
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      7
+    ],
+    "finalRefs": []
   },
   {
     "id": "m9-15",
@@ -1336,7 +1807,7 @@ const MASTER_MCQ_BANK = [
       0,
       3
     ],
-    "ref": "Master MCQ Bank Ch. 9 #15 (p. 8)",
+    "ref": "Master MCQ Bank · Ch. 9 Q15 · PDF p. 8",
     "exams": [],
     "pdfAnswers": [
       0,
@@ -1344,6 +1815,17 @@ const MASTER_MCQ_BANK = [
     ],
     "finalAppearances": [
       "2020 UG Q8"
+    ],
+    "pdfPages": [
+      8
+    ],
+    "finalRefs": [
+      {
+        "paper": "2020-UG",
+        "number": 8,
+        "label": "2020 UG",
+        "variant": false
+      }
     ]
   },
   {
@@ -1360,13 +1842,17 @@ const MASTER_MCQ_BANK = [
       2,
       3
     ],
-    "ref": "Master MCQ Bank Ch. 9 #16 (p. 8)",
+    "ref": "Master MCQ Bank · Ch. 9 Q16 · PDF p. 8",
     "exams": [],
     "pdfAnswers": [
       2,
       3
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      8
+    ],
+    "finalRefs": []
   },
   {
     "id": "m9-17",
@@ -1380,13 +1866,24 @@ const MASTER_MCQ_BANK = [
     "answers": [
       1
     ],
-    "ref": "Master MCQ Bank Ch. 9 #17 (p. 8)",
+    "ref": "Master MCQ Bank · Ch. 9 Q17 · PDF p. 8",
     "exams": [],
     "pdfAnswers": [
       1
     ],
     "finalAppearances": [
       "2025 UG Q10"
+    ],
+    "pdfPages": [
+      8
+    ],
+    "finalRefs": [
+      {
+        "paper": "2025-UG",
+        "number": 10,
+        "label": "2025 UG",
+        "variant": false
+      }
     ]
   },
   {
@@ -1402,12 +1899,16 @@ const MASTER_MCQ_BANK = [
     "answers": [
       2
     ],
-    "ref": "Master MCQ Bank Ch. 10 #1 (p. 8)",
+    "ref": "Master MCQ Bank · Ch. 10 Q1 · PDF p. 8",
     "exams": [],
     "pdfAnswers": [
       2
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      8
+    ],
+    "finalRefs": []
   },
   {
     "id": "m10-2",
@@ -1422,13 +1923,24 @@ const MASTER_MCQ_BANK = [
     "answers": [
       1
     ],
-    "ref": "Master MCQ Bank Ch. 10 #2 (p. 8)",
+    "ref": "Master MCQ Bank · Ch. 10 Q2 · PDF p. 8",
     "exams": [],
     "pdfAnswers": [
       1
     ],
     "finalAppearances": [
       "2020 UG Q9"
+    ],
+    "pdfPages": [
+      8
+    ],
+    "finalRefs": [
+      {
+        "paper": "2020-UG",
+        "number": 9,
+        "label": "2020 UG",
+        "variant": false
+      }
     ]
   },
   {
@@ -1444,12 +1956,17 @@ const MASTER_MCQ_BANK = [
     "answers": [
       2
     ],
-    "ref": "Master MCQ Bank Ch. 10 #3 (p. 8)",
+    "ref": "Master MCQ Bank · Ch. 10 Q3 · PDF p. 8",
     "exams": [],
     "pdfAnswers": [
       2
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      8
+    ],
+    "keyNote": "The PDF marks chain offset. Static depth and chain offset are distinct quantities in the usual terminology; check the lecture convention.",
+    "finalRefs": []
   },
   {
     "id": "m10-4",
@@ -1464,7 +1981,7 @@ const MASTER_MCQ_BANK = [
     "answers": [
       3
     ],
-    "ref": "Master MCQ Bank Ch. 10 #4 (p. 8)",
+    "ref": "Master MCQ Bank · Ch. 10 Q4 · PDF p. 8",
     "exams": [],
     "pdfAnswers": [
       3
@@ -1472,6 +1989,23 @@ const MASTER_MCQ_BANK = [
     "finalAppearances": [
       "2020 UG Q10",
       "2017 UG Q6"
+    ],
+    "pdfPages": [
+      8
+    ],
+    "finalRefs": [
+      {
+        "paper": "2020-UG",
+        "number": 10,
+        "label": "2020 UG",
+        "variant": false
+      },
+      {
+        "paper": "2017-UG",
+        "number": 6,
+        "label": "2017 UG",
+        "variant": false
+      }
     ]
   },
   {
@@ -1486,19 +2020,28 @@ const MASTER_MCQ_BANK = [
     ],
     "answers": [
       0,
-      1,
       2
     ],
-    "ref": "Master MCQ Bank Ch. 10 #5 (p. 8)",
+    "ref": "Master MCQ Bank · Ch. 10 Q5 · PDF p. 8",
     "exams": [],
-    "keyNote": "The question asks for TWO implementation methods; the PDF highlights three choices. Review against deep access and shallow access.",
+    "keyNote": "The PDF marks only Shallow access and Deep access (A, C); shallow binding is not an implementation method.",
     "pdfAnswers": [
       0,
-      1,
       2
     ],
     "finalAppearances": [
       "2021 PG Q10"
+    ],
+    "pdfPages": [
+      8
+    ],
+    "finalRefs": [
+      {
+        "paper": "2021-PG",
+        "number": 10,
+        "label": "2021 PG",
+        "variant": false
+      }
     ]
   },
   {
@@ -1514,12 +2057,16 @@ const MASTER_MCQ_BANK = [
     "answers": [
       1
     ],
-    "ref": "Master MCQ Bank Ch. 10 #6 (p. 8)",
+    "ref": "Master MCQ Bank · Ch. 10 Q6 · PDF p. 8",
     "exams": [],
     "pdfAnswers": [
       1
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      8
+    ],
+    "finalRefs": []
   },
   {
     "id": "m10-7",
@@ -1535,7 +2082,7 @@ const MASTER_MCQ_BANK = [
       1,
       3
     ],
-    "ref": "Master MCQ Bank Ch. 10 #7 (p. 8)",
+    "ref": "Master MCQ Bank · Ch. 10 Q7 · PDF p. 8–9",
     "exams": [],
     "pdfAnswers": [
       1,
@@ -1543,6 +2090,18 @@ const MASTER_MCQ_BANK = [
     ],
     "finalAppearances": [
       "2025 UG Q9"
+    ],
+    "pdfPages": [
+      8,
+      9
+    ],
+    "finalRefs": [
+      {
+        "paper": "2025-UG",
+        "number": 9,
+        "label": "2025 UG",
+        "variant": false
+      }
     ]
   },
   {
@@ -1559,13 +2118,17 @@ const MASTER_MCQ_BANK = [
       0,
       2
     ],
-    "ref": "Master MCQ Bank Ch. 10 #8 (p. 9)",
+    "ref": "Master MCQ Bank · Ch. 10 Q8 · PDF p. 9",
     "exams": [],
     "pdfAnswers": [
       0,
       2
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      9
+    ],
+    "finalRefs": []
   },
   {
     "id": "m11-1",
@@ -1580,13 +2143,17 @@ const MASTER_MCQ_BANK = [
     "answers": [
       2
     ],
-    "ref": "Master MCQ Bank Ch. 11 #1 (p. 9)",
+    "ref": "Master MCQ Bank · Ch. 11 Q1 · PDF p. 9",
     "exams": [],
     "keyNote": "The PDF marks Ada 95 as lacking single-type encapsulation; Ada packages support ADTs. Treat this source key with caution.",
     "pdfAnswers": [
       2
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      9
+    ],
+    "finalRefs": []
   },
   {
     "id": "m11-2",
@@ -1599,16 +2166,27 @@ const MASTER_MCQ_BANK = [
       "Limited private types do not have any built-in operations"
     ],
     "answers": [
-      3
+      1
     ],
-    "ref": "Master MCQ Bank Ch. 11 #2 (p. 9)",
+    "ref": "Master MCQ Bank · Ch. 11 Q2 · PDF p. 9",
     "exams": [],
-    "keyNote": "The PDF highlights B, but the 29 Dec 2026 professor lecture explicitly states 'limited private' has NO built-in operations, which corresponds to D.",
+    "keyNote": "The Master Bank marks B (no public access). The handwritten January 2025 model answer also marks that text. The 29 Dec lecture instead describes the absence of built-in operations (D); distinguish the two sources.",
     "pdfAnswers": [
       1
     ],
     "finalAppearances": [
       "2025 UG Q8"
+    ],
+    "pdfPages": [
+      9
+    ],
+    "finalRefs": [
+      {
+        "paper": "2025-UG",
+        "number": 8,
+        "label": "2025 UG",
+        "variant": false
+      }
     ]
   },
   {
@@ -1626,14 +2204,18 @@ const MASTER_MCQ_BANK = [
       2,
       3
     ],
-    "ref": "Master MCQ Bank Ch. 11 #3 (p. 9)",
+    "ref": "Master MCQ Bank · Ch. 11 Q3 · PDF p. 9",
     "exams": [],
     "pdfAnswers": [
       1,
       2,
       3
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      9
+    ],
+    "finalRefs": []
   },
   {
     "id": "m11-4",
@@ -1648,7 +2230,7 @@ const MASTER_MCQ_BANK = [
     "answers": [
       0
     ],
-    "ref": "Master MCQ Bank Ch. 11 #4 (p. 9)",
+    "ref": "Master MCQ Bank · Ch. 11 Q4 · PDF p. 9",
     "exams": [],
     "pdfAnswers": [
       0
@@ -1657,7 +2239,31 @@ const MASTER_MCQ_BANK = [
       "2025 UG Q6",
       "2024 PG Q1",
       "2021 PG Q1"
-    ]
+    ],
+    "pdfPages": [
+      9
+    ],
+    "finalRefs": [
+      {
+        "paper": "2025-UG",
+        "number": 6,
+        "label": "2025 UG",
+        "variant": false
+      },
+      {
+        "paper": "2024-PG",
+        "number": 1,
+        "label": "2024 PG",
+        "variant": false
+      },
+      {
+        "paper": "2021-PG",
+        "number": 1,
+        "label": "2021 PG",
+        "variant": false
+      }
+    ],
+    "invertedStem": "Which of the following is a reason why accessors for data members are better than making them public?"
   },
   {
     "id": "m11-5",
@@ -1672,12 +2278,16 @@ const MASTER_MCQ_BANK = [
     "answers": [
       1
     ],
-    "ref": "Master MCQ Bank Ch. 11 #5 (p. 9)",
+    "ref": "Master MCQ Bank · Ch. 11 Q5 · PDF p. 9",
     "exams": [],
     "pdfAnswers": [
       1
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      9
+    ],
+    "finalRefs": []
   },
   {
     "id": "m11-6",
@@ -1691,18 +2301,20 @@ const MASTER_MCQ_BANK = [
     ],
     "answers": [
       0,
-      1,
-      2,
-      3
+      2
     ],
-    "ref": "Master MCQ Bank Ch. 11 #6 (p. 9)",
+    "ref": "Master MCQ Bank · Ch. 11 Q6 · PDF p. 9",
     "exams": [],
-    "keyNote": "PDF highlights C++ and Ada. The professor's 29 Dec lecture explicitly includes C++, Ada, Java 5 and C# for parameterized ADTs.",
+    "keyNote": "The PDF marks C++ and Ada (A, C). The 29 Dec lecture includes C++, Ada, Java 5 and C# 2005.",
     "pdfAnswers": [
       0,
       2
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      9
+    ],
+    "finalRefs": []
   },
   {
     "id": "m11-7",
@@ -1718,13 +2330,17 @@ const MASTER_MCQ_BANK = [
       1,
       2
     ],
-    "ref": "Master MCQ Bank Ch. 11 #7 (p. 9)",
+    "ref": "Master MCQ Bank · Ch. 11 Q7 · PDF p. 9",
     "exams": [],
     "pdfAnswers": [
       1,
       2
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      9
+    ],
+    "finalRefs": []
   },
   {
     "id": "m11-8",
@@ -1740,7 +2356,7 @@ const MASTER_MCQ_BANK = [
       1,
       2
     ],
-    "ref": "Master MCQ Bank Ch. 11 #8 (p. 9)",
+    "ref": "Master MCQ Bank · Ch. 11 Q8 · PDF p. 9",
     "exams": [],
     "pdfAnswers": [
       1,
@@ -1748,6 +2364,17 @@ const MASTER_MCQ_BANK = [
     ],
     "finalAppearances": [
       "2021 PG Q2"
+    ],
+    "pdfPages": [
+      9
+    ],
+    "finalRefs": [
+      {
+        "paper": "2021-PG",
+        "number": 2,
+        "label": "2021 PG",
+        "variant": false
+      }
     ]
   },
   {
@@ -1764,13 +2391,17 @@ const MASTER_MCQ_BANK = [
       2,
       3
     ],
-    "ref": "Master MCQ Bank Ch. 11 #9 (p. 9)",
+    "ref": "Master MCQ Bank · Ch. 11 Q9 · PDF p. 9",
     "exams": [],
     "pdfAnswers": [
       2,
       3
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      9
+    ],
+    "finalRefs": []
   },
   {
     "id": "m11-10",
@@ -1783,18 +2414,23 @@ const MASTER_MCQ_BANK = [
       "C#"
     ],
     "answers": [
+      0,
       1,
-      3
+      2
     ],
-    "ref": "Master MCQ Bank Ch. 11 #10 (p. 9)",
+    "ref": "Master MCQ Bank · Ch. 11 Q10 · PDF p. 9",
     "exams": [],
-    "keyNote": "PDF highlights C++, Java and Ada. C++ and Ada also allow non-heap objects; the professor's lecture explicitly contrasts this with Java/C# heap-only instances.",
+    "keyNote": "The PDF marks C++, Java and Ada (A, B, C). The 29 Dec lecture contrasts Java/C# heap allocation with C++/Ada alternatives.",
     "pdfAnswers": [
       0,
       1,
       2
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      9
+    ],
+    "finalRefs": []
   },
   {
     "id": "m11-11",
@@ -1809,12 +2445,16 @@ const MASTER_MCQ_BANK = [
     "answers": [
       0
     ],
-    "ref": "Master MCQ Bank Ch. 11 #11 (p. 9)",
+    "ref": "Master MCQ Bank · Ch. 11 Q11 · PDF p. 9",
     "exams": [],
     "pdfAnswers": [
       0
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      9
+    ],
+    "finalRefs": []
   },
   {
     "id": "m11-12",
@@ -1830,13 +2470,17 @@ const MASTER_MCQ_BANK = [
       1,
       3
     ],
-    "ref": "Master MCQ Bank Ch. 11 #12 (p. 10)",
+    "ref": "Master MCQ Bank · Ch. 11 Q12 · PDF p. 10",
     "exams": [],
     "pdfAnswers": [
       1,
       3
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      10
+    ],
+    "finalRefs": []
   },
   {
     "id": "m11-13",
@@ -1849,17 +2493,20 @@ const MASTER_MCQ_BANK = [
       "C++"
     ],
     "answers": [
-      0,
       1,
       3
     ],
-    "ref": "Master MCQ Bank Ch. 11 #13 (p. 10)",
+    "ref": "Master MCQ Bank · Ch. 11 Q13 · PDF p. 10",
     "exams": [],
     "pdfAnswers": [
-      0,
       1,
       3
     ],
-    "finalAppearances": []
+    "finalAppearances": [],
+    "pdfPages": [
+      10
+    ],
+    "keyNote": "The PDF marks Ada and C++ (B, D). Standard C and C++ use header files; Ada uses package specifications. The source marking is reproduced rather than silently corrected.",
+    "finalRefs": []
   }
 ];
