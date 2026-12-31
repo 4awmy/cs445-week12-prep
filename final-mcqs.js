@@ -1,6 +1,4 @@
-// Historical final MCQ appearances (44 in-scope prompts from six available finals).
-// Excludes out-of-scope postgraduate questions; 2014 paper remains incomplete.
-// Canonical bank option order is retained for some 2021, 2024, 2025 repetitions.
+// 44 in-scope historical MCQ appearances. 2025 key checked against handwritten model answer; remaining sources explicitly labelled.
 const FINAL_EXAM_MCQ_PAPERS = {
   "2025-UG": {
     "name": "January 2025 · Undergraduate",
@@ -13,16 +11,22 @@ const FINAL_EXAM_MCQ_PAPERS = {
         "chapter": "5",
         "stem": "Which of the following is not a category of scalar variables defined by their lifetimes?",
         "options": [
-          "Explicit stack dynamic",
-          "Explicit heap dynamic",
+          "Stack dynamic",
           "Static",
-          "Stack dynamic"
+          "Explicit heap dynamic",
+          "Explicit stack dynamic"
         ],
         "answers": [
-          0
+          3
         ],
-        "ref": "2025 Jan CS445 Q1 #1 · Master MCQ Bank Ch. 5 #8 (p. 3)",
-        "keyNote": null
+        "ref": "January 2025 CS445 final · Q1 #1 · Model answer p. 1",
+        "keyNote": "",
+        "answerSource": "2025 handwritten model answer",
+        "bankId": "m5-8",
+        "masterPdfAnswers": [
+          3
+        ],
+        "variant": false
       },
       {
         "id": "final-2025-UG-2",
@@ -32,15 +36,21 @@ const FINAL_EXAM_MCQ_PAPERS = {
         "stem": "Which of the following languages has readonly named constants?",
         "options": [
           "C",
-          "Ada",
+          "C#",
           "Java",
-          "C#"
+          "Ada"
         ],
         "answers": [
-          3
+          1
         ],
-        "ref": "2025 Jan CS445 Q1 #2 · Master MCQ Bank Ch. 5 #13 (p. 3)",
-        "keyNote": null
+        "ref": "January 2025 CS445 final · Q1 #2 · Model answer p. 1",
+        "keyNote": "",
+        "answerSource": "2025 handwritten model answer",
+        "bankId": "m5-13",
+        "masterPdfAnswers": [
+          1
+        ],
+        "variant": false
       },
       {
         "id": "final-2025-UG-3",
@@ -49,16 +59,22 @@ const FINAL_EXAM_MCQ_PAPERS = {
         "chapter": "6",
         "stem": "Which of the following is not a primary design issue for pointers?",
         "options": [
-          "Are pointers restricted as to the type of value to which they can point?",
-          "What is the lifetime of a heap-dynamic variable?",
           "Can pointers point to other pointers?",
-          "Should the language support pointer types, reference types, or both?"
+          "What is the lifetime of a heap-dynamic variable?",
+          "Should the language support pointer types, reference types, or both?",
+          "Are pointers restricted as to the type of value to which they can point?"
         ],
         "answers": [
-          2
+          0
         ],
-        "ref": "2025 Jan CS445 Q1 #3 · Master MCQ Bank Ch. 6 #14 (p. 5)",
-        "keyNote": null
+        "ref": "January 2025 CS445 final · Q1 #3 · Model answer p. 1",
+        "keyNote": "",
+        "answerSource": "2025 handwritten model answer",
+        "bankId": "m6-14",
+        "masterPdfAnswers": [
+          0
+        ],
+        "variant": false
       },
       {
         "id": "final-2025-UG-4",
@@ -67,16 +83,22 @@ const FINAL_EXAM_MCQ_PAPERS = {
         "chapter": "9",
         "stem": "Which of the following is not a disadvantage of stack-dynamic locals in subprograms?",
         "options": [
-          "Subprograms cannot be history sensitive",
-          "Subprograms can be recursive",
+          "The cost of allocation, initialization, and deallocation",
           "Accesses must be indirect",
-          "The cost of allocation, initialization, and deallocation"
+          "Subprograms can be recursive",
+          "Subprograms cannot be history sensitive"
         ],
         "answers": [
-          1
+          2
         ],
-        "ref": "2025 Jan CS445 Q1 #4 · Master MCQ Bank Ch. 9 #4 (p. 7)",
-        "keyNote": null
+        "ref": "January 2025 CS445 final · Q1 #4 · Model answer p. 2",
+        "keyNote": "",
+        "answerSource": "2025 handwritten model answer",
+        "bankId": "m9-4",
+        "masterPdfAnswers": [
+          2
+        ],
+        "variant": false
       },
       {
         "id": "final-2025-UG-5",
@@ -86,16 +108,23 @@ const FINAL_EXAM_MCQ_PAPERS = {
         "stem": "Which of the following languages have a predefined loop statement that is controlled by a data structure?",
         "options": [
           "C++",
+          "C#",
           "Java",
-          "Perl",
-          "C#"
+          "Perl"
         ],
         "answers": [
-          2,
+          1,
           3
         ],
-        "ref": "2025 Jan CS445 Q1 #5 · Master MCQ Bank Ch. 8 #9 (p. 6)",
-        "keyNote": null
+        "ref": "January 2025 CS445 final · Q1 #5 · Model answer p. 2",
+        "keyNote": "",
+        "answerSource": "2025 handwritten model answer",
+        "bankId": "m8-9",
+        "masterPdfAnswers": [
+          1,
+          3
+        ],
+        "variant": false
       },
       {
         "id": "final-2025-UG-6",
@@ -104,16 +133,22 @@ const FINAL_EXAM_MCQ_PAPERS = {
         "chapter": "11",
         "stem": "Which of the following is not a reason why accessors for data members are better than making them public?",
         "options": [
+          "Constraints can be included with setters",
           "Accessors require less storage",
           "The implementation of the data member can be changed without affecting clients",
-          "Read-only access can be specified",
-          "Constraints can be included with setters"
+          "Read-only access can be specified"
         ],
         "answers": [
-          0
+          1
         ],
-        "ref": "2025 Jan CS445 Q1 #6 · Master MCQ Bank Ch. 11 #4 (p. 9)",
-        "keyNote": null
+        "ref": "January 2025 CS445 final · Q1 #6 · Model answer p. 2",
+        "keyNote": "",
+        "answerSource": "2025 handwritten model answer",
+        "bankId": "m11-4",
+        "masterPdfAnswers": [
+          1
+        ],
+        "variant": false
       },
       {
         "id": "final-2025-UG-7",
@@ -122,16 +157,22 @@ const FINAL_EXAM_MCQ_PAPERS = {
         "chapter": "8",
         "stem": "Which of the following is not a primary design issue for counter-controlled loops?",
         "options": [
-          "What value does the loop variable have at loop termination?",
-          "What is the maximum depth to which counter-controlled loops can be nested?",
+          "What are the type and scope of the loop variable?",
           "Should the loop parameters be evaluated only once, or once for every iteration?",
-          "What are the type and scope of the loop variable?"
+          "What is the maximum depth to which counter-controlled loops can be nested?",
+          "What value does the loop variable have at loop termination?"
         ],
         "answers": [
-          1
+          2
         ],
-        "ref": "2025 Jan CS445 Q1 #7 · Master MCQ Bank Ch. 8 #6 (p. 6)",
-        "keyNote": null
+        "ref": "January 2025 CS445 final · Q1 #7 · Model answer p. 2",
+        "keyNote": "",
+        "answerSource": "2025 handwritten model answer",
+        "bankId": "m8-6",
+        "masterPdfAnswers": [
+          2
+        ],
+        "variant": false
       },
       {
         "id": "final-2025-UG-8",
@@ -140,16 +181,22 @@ const FINAL_EXAM_MCQ_PAPERS = {
         "chapter": "11",
         "stem": "The difference between an Ada private type and a limited private type is",
         "options": [
+          "Limited private types do not allow access from clients",
           "Limited private types do not allow access from static parents",
           "Limited private types do not allow public access",
-          "Limited private types do not allow access from clients",
           "Limited private types do not have any built-in operations"
         ],
         "answers": [
-          3
+          2
         ],
-        "ref": "2025 Jan CS445 Q1 #8 · Master MCQ Bank Ch. 11 #2 (p. 9)",
-        "keyNote": "The PDF highlights B, but the 29 Dec 2026 professor lecture explicitly states 'limited private' has NO built-in operations, which corresponds to D."
+        "ref": "January 2025 CS445 final · Q1 #8 · Model answer p. 3",
+        "keyNote": "The Master Bank marks B (no public access). The handwritten January 2025 model answer also marks that text. The 29 Dec lecture instead describes the absence of built-in operations (D); distinguish the two sources.",
+        "answerSource": "2025 handwritten model answer",
+        "bankId": "m11-2",
+        "masterPdfAnswers": [
+          2
+        ],
+        "variant": false
       },
       {
         "id": "final-2025-UG-9",
@@ -158,17 +205,24 @@ const FINAL_EXAM_MCQ_PAPERS = {
         "chapter": "10",
         "stem": "Which of the following are the two differences between the deep access method for non- local access in dynamic-scoped languages and the static chain method for static-scoped languages?",
         "options": [
-          "The static chain method requires more time to access nonlocals",
           "The deep access method requires that variable names must be stored in the activation records",
           "The deep access method is directly related to the deep binding method",
+          "The static chain method requires more time to access nonlocals",
           "With the static chain method, the length of the chain to be followed is statically known"
         ],
         "answers": [
-          1,
+          0,
           3
         ],
-        "ref": "2025 Jan CS445 Q1 #9 · Master MCQ Bank Ch. 10 #7 (p. 8)",
-        "keyNote": null
+        "ref": "January 2025 CS445 final · Q1 #9 · Model answer p. 3",
+        "keyNote": "",
+        "answerSource": "2025 handwritten model answer",
+        "bankId": "m10-7",
+        "masterPdfAnswers": [
+          0,
+          3
+        ],
+        "variant": false
       },
       {
         "id": "final-2025-UG-10",
@@ -177,15 +231,21 @@ const FINAL_EXAM_MCQ_PAPERS = {
         "chapter": "9",
         "stem": "Which of the following subprogram characteristics is/are violated by coroutines?",
         "options": [
+          "The calling program unit is suspended during the execution of the called subprogram",
           "Control always returns to the caller when the subprogram execution terminates",
-          "Every subprogram has a single entry point",
-          "The calling program unit is suspended during the execution of the called subprogram"
+          "Every subprogram has a single entry point"
         ],
         "answers": [
-          1
+          2
         ],
-        "ref": "2025 Jan CS445 Q1 #10 · Master MCQ Bank Ch. 9 #17 (p. 8)",
-        "keyNote": null
+        "ref": "January 2025 CS445 final · Q1 #10 · Model answer p. 3",
+        "keyNote": "",
+        "answerSource": "2025 handwritten model answer",
+        "bankId": "m9-17",
+        "masterPdfAnswers": [
+          2
+        ],
+        "variant": false
       }
     ]
   },
@@ -210,7 +270,14 @@ const FINAL_EXAM_MCQ_PAPERS = {
           3
         ],
         "ref": "2020 Jun CS445 Q1 #1 · Master MCQ Bank Ch. 6 #2 (p. 4)",
-        "keyNote": null
+        "keyNote": "",
+        "bankId": "m6-2",
+        "masterPdfAnswers": [
+          0,
+          3
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2020-UG-2",
@@ -228,7 +295,13 @@ const FINAL_EXAM_MCQ_PAPERS = {
           2
         ],
         "ref": "2020 Jun CS445 Q1 #2 · Master MCQ Bank Ch. 6 #6 (p. 4)",
-        "keyNote": null
+        "keyNote": "",
+        "bankId": "m6-6",
+        "masterPdfAnswers": [
+          2
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2020-UG-3",
@@ -246,7 +319,13 @@ const FINAL_EXAM_MCQ_PAPERS = {
           2
         ],
         "ref": "2020 Jun CS445 Q1 #3 · Master MCQ Bank Ch. 6 #9 (p. 4)",
-        "keyNote": null
+        "keyNote": "",
+        "bankId": "m6-9",
+        "masterPdfAnswers": [
+          2
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2020-UG-4",
@@ -264,7 +343,13 @@ const FINAL_EXAM_MCQ_PAPERS = {
           0
         ],
         "ref": "2020 Jun CS445 Q1 #4 · Master MCQ Bank Ch. 7 #1 (p. 5)",
-        "keyNote": null
+        "keyNote": "",
+        "bankId": "m7-1",
+        "masterPdfAnswers": [
+          0
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2020-UG-5",
@@ -283,7 +368,14 @@ const FINAL_EXAM_MCQ_PAPERS = {
           2
         ],
         "ref": "2020 Jun CS445 Q1 #5 · Master MCQ Bank Ch. 7 #4 (p. 5)",
-        "keyNote": null
+        "keyNote": "",
+        "bankId": "m7-4",
+        "masterPdfAnswers": [
+          0,
+          2
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2020-UG-6",
@@ -301,7 +393,13 @@ const FINAL_EXAM_MCQ_PAPERS = {
           3
         ],
         "ref": "2020 Jun CS445 Q1 #6 · Original final scan",
-        "keyNote": "Implementation mechanism (reference) is not a semantic mode (in/inout/out). On 2014 paper, the option set differs; check its original scan."
+        "keyNote": "Implementation mechanism (reference) is not a semantic mode (in/inout/out). On 2014 paper, the option set differs; check its original scan.",
+        "bankId": "m9-6",
+        "masterPdfAnswers": [
+          3
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2020-UG-7",
@@ -320,7 +418,14 @@ const FINAL_EXAM_MCQ_PAPERS = {
           3
         ],
         "ref": "2020 Jun CS445 Q1 #7 · Original final scan",
-        "keyNote": null
+        "keyNote": "",
+        "bankId": "m9-7",
+        "masterPdfAnswers": [
+          1,
+          3
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2020-UG-8",
@@ -339,7 +444,14 @@ const FINAL_EXAM_MCQ_PAPERS = {
           1
         ],
         "ref": "2020 Jun CS445 Q1 #8 · Original final scan",
-        "keyNote": null
+        "keyNote": "",
+        "bankId": "m9-15",
+        "masterPdfAnswers": [
+          0,
+          1
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2020-UG-9",
@@ -357,7 +469,13 @@ const FINAL_EXAM_MCQ_PAPERS = {
           2
         ],
         "ref": "2020 Jun CS445 Q1 #9 · Original final scan",
-        "keyNote": null
+        "keyNote": "",
+        "bankId": "m10-2",
+        "masterPdfAnswers": [
+          2
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2020-UG-10",
@@ -375,7 +493,13 @@ const FINAL_EXAM_MCQ_PAPERS = {
           1
         ],
         "ref": "2020 Jun CS445 Q1 #10 · Original final scan",
-        "keyNote": null
+        "keyNote": "",
+        "bankId": "m10-4",
+        "masterPdfAnswers": [
+          1
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       }
     ]
   },
@@ -399,7 +523,11 @@ const FINAL_EXAM_MCQ_PAPERS = {
           3
         ],
         "ref": "2017 Jan CS345 Q1 #1 · Original final scan",
-        "keyNote": "Original final confirms Perl as valid conditional assignment target. The Master Bank has a different answer key and different options; use this actual past-paper answer."
+        "keyNote": "Original final confirms Perl as valid conditional assignment target. The Master Bank has a different answer key and different options; use this actual past-paper answer.",
+        "bankId": "m7-8",
+        "masterPdfAnswers": null,
+        "answerSource": "Past-paper variant · reconstructed key (no official model answer available)",
+        "variant": true
       },
       {
         "id": "final-2017-UG-2",
@@ -414,11 +542,18 @@ const FINAL_EXAM_MCQ_PAPERS = {
           "User-defined operator overloading can be detrimental to readability"
         ],
         "answers": [
-          2,
+          0,
           3
         ],
         "ref": "2017 Jan CS345 Q1 #2 · Master MCQ Bank Ch. 7 #5 (p. 5)",
-        "keyNote": "2017 final options C and D are the two accepted concepts; the generic bank uses different wording and its marked key is disputed."
+        "keyNote": "2017 final options C and D are the two accepted concepts; the generic bank uses different wording and its marked key is disputed. Earlier scan annotations/reconstructed key differed; grading here follows the Master Bank PDF. The PDF marks B and D. User-defined overloading can also aid readability in some contexts; compare the source with the 2017 variant.",
+        "bankId": "m7-5",
+        "masterPdfAnswers": [
+          0,
+          3
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2017-UG-3",
@@ -427,16 +562,22 @@ const FINAL_EXAM_MCQ_PAPERS = {
         "chapter": "8",
         "stem": "Which of the following languages does not use braces to form compound statements?",
         "options": [
-          "PHP",
           "Java",
+          "Ada",
           "C++",
-          "Ada"
+          "PHP"
         ],
         "answers": [
-          3
+          1
         ],
         "ref": "2017 Jan CS345 Q1 #3 · Master MCQ Bank Ch. 8 #2 (p. 6)",
-        "keyNote": null
+        "keyNote": "",
+        "bankId": "m8-2",
+        "masterPdfAnswers": [
+          1
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2017-UG-4",
@@ -446,15 +587,21 @@ const FINAL_EXAM_MCQ_PAPERS = {
         "stem": "Which of the following is not a primary design issue for arithmetic expressions?",
         "options": [
           "Should array elements be allowed to be operands?",
-          "Does the language allow user-defined operator overloading?",
           "What is the order of operand evaluation?",
-          "What are the operator associativity rules?"
+          "What are the operator associativity rules?",
+          "Does the language allow user-defined operator overloading?"
         ],
         "answers": [
           0
         ],
         "ref": "2017 Jan CS345 Q1 #4 · Master MCQ Bank Ch. 7 #1 (p. 5)",
-        "keyNote": null
+        "keyNote": "",
+        "bankId": "m7-1",
+        "masterPdfAnswers": [
+          0
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2017-UG-5",
@@ -473,7 +620,14 @@ const FINAL_EXAM_MCQ_PAPERS = {
           2
         ],
         "ref": "2017 Jan CS345 Q1 #5 · Master MCQ Bank Ch. 7 #4 (p. 5)",
-        "keyNote": null
+        "keyNote": "",
+        "bankId": "m7-4",
+        "masterPdfAnswers": [
+          0,
+          2
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2017-UG-6",
@@ -491,7 +645,13 @@ const FINAL_EXAM_MCQ_PAPERS = {
           1
         ],
         "ref": "2017 Jan CS345 Q1 #6 · Original final scan",
-        "keyNote": null
+        "keyNote": "",
+        "bankId": "m10-4",
+        "masterPdfAnswers": [
+          1
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2017-UG-7",
@@ -510,7 +670,11 @@ const FINAL_EXAM_MCQ_PAPERS = {
           2
         ],
         "ref": "2017 Jan CS345 Q1 #7 · Master MCQ Bank Ch. 7 #3 (p. 5)",
-        "keyNote": null
+        "keyNote": "",
+        "bankId": "m7-3",
+        "masterPdfAnswers": null,
+        "answerSource": "Past-paper variant · reconstructed key (no official model answer available)",
+        "variant": true
       },
       {
         "id": "final-2017-UG-8",
@@ -528,7 +692,13 @@ const FINAL_EXAM_MCQ_PAPERS = {
           1
         ],
         "ref": "2017 Jan CS345 Q1 #8 · Master MCQ Bank Ch. 9 #4 (p. 7)",
-        "keyNote": null
+        "keyNote": "",
+        "bankId": "m9-4",
+        "masterPdfAnswers": [
+          1
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2017-UG-9",
@@ -546,7 +716,13 @@ const FINAL_EXAM_MCQ_PAPERS = {
           0
         ],
         "ref": "2017 Jan CS345 Q1 #9 · Master MCQ Bank Ch. 5 #8 (p. 3)",
-        "keyNote": null
+        "keyNote": "",
+        "bankId": "m5-8",
+        "masterPdfAnswers": [
+          0
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2017-UG-10",
@@ -564,7 +740,13 @@ const FINAL_EXAM_MCQ_PAPERS = {
           3
         ],
         "ref": "2017 Jan CS345 Q1 #10 · Original final scan",
-        "keyNote": "Implementation mechanism (reference) is not a semantic mode (in/inout/out). On 2014 paper, the option set differs; check its original scan."
+        "keyNote": "Implementation mechanism (reference) is not a semantic mode (in/inout/out). On 2014 paper, the option set differs; check its original scan.",
+        "bankId": "m9-6",
+        "masterPdfAnswers": [
+          3
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       }
     ]
   },
@@ -588,7 +770,13 @@ const FINAL_EXAM_MCQ_PAPERS = {
           0
         ],
         "ref": "2024 Jan CS703 Q1 #1 · Master MCQ Bank Ch. 11 #4 (p. 9)",
-        "keyNote": null
+        "keyNote": "",
+        "bankId": "m11-4",
+        "masterPdfAnswers": [
+          0
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2024-PG-2",
@@ -606,7 +794,13 @@ const FINAL_EXAM_MCQ_PAPERS = {
           1
         ],
         "ref": "2024 Jan CS703 Q1 #2 · Master MCQ Bank Ch. 8 #6 (p. 6)",
-        "keyNote": null
+        "keyNote": "",
+        "bankId": "m8-6",
+        "masterPdfAnswers": [
+          1
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2024-PG-8",
@@ -624,7 +818,13 @@ const FINAL_EXAM_MCQ_PAPERS = {
           3
         ],
         "ref": "2024 Jan CS703 Q1 #8 · Master MCQ Bank Ch. 9 #3 (p. 7)",
-        "keyNote": null
+        "keyNote": "",
+        "bankId": "m9-3",
+        "masterPdfAnswers": [
+          3
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2024-PG-9",
@@ -642,7 +842,13 @@ const FINAL_EXAM_MCQ_PAPERS = {
           3
         ],
         "ref": "2024 Jan CS703 Q1 #9 · Master MCQ Bank Ch. 9 #11 (p. 7)",
-        "keyNote": null
+        "keyNote": "",
+        "bankId": "m9-11",
+        "masterPdfAnswers": [
+          3
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2024-PG-10",
@@ -660,7 +866,13 @@ const FINAL_EXAM_MCQ_PAPERS = {
           3
         ],
         "ref": "2024 Jan CS703 Q1 #10 · Master MCQ Bank Ch. 8 #2 (p. 6)",
-        "keyNote": null
+        "keyNote": "",
+        "bankId": "m8-2",
+        "masterPdfAnswers": [
+          3
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       }
     ]
   },
@@ -684,7 +896,13 @@ const FINAL_EXAM_MCQ_PAPERS = {
           0
         ],
         "ref": "2021 Jan CS703 Q1 #1 · Master MCQ Bank Ch. 11 #4 (p. 9)",
-        "keyNote": null
+        "keyNote": "",
+        "bankId": "m11-4",
+        "masterPdfAnswers": [
+          0
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2021-PG-2",
@@ -703,7 +921,14 @@ const FINAL_EXAM_MCQ_PAPERS = {
           2
         ],
         "ref": "2021 Jan CS703 Q1 #2 · Master MCQ Bank Ch. 11 #8 (p. 9)",
-        "keyNote": null
+        "keyNote": "",
+        "bankId": "m11-8",
+        "masterPdfAnswers": [
+          1,
+          2
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2021-PG-8",
@@ -721,7 +946,13 @@ const FINAL_EXAM_MCQ_PAPERS = {
           3
         ],
         "ref": "2021 Jan CS703 Q1 #8 · Master MCQ Bank Ch. 9 #3 (p. 7)",
-        "keyNote": null
+        "keyNote": "",
+        "bankId": "m9-3",
+        "masterPdfAnswers": [
+          3
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2021-PG-9",
@@ -739,7 +970,13 @@ const FINAL_EXAM_MCQ_PAPERS = {
           3
         ],
         "ref": "2021 Jan CS703 Q1 #9 · Master MCQ Bank Ch. 9 #11 (p. 7)",
-        "keyNote": null
+        "keyNote": "",
+        "bankId": "m9-11",
+        "masterPdfAnswers": [
+          3
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2021-PG-10",
@@ -758,7 +995,14 @@ const FINAL_EXAM_MCQ_PAPERS = {
           2
         ],
         "ref": "2021 Jan CS703 Q1 #10 · Master MCQ Bank Ch. 10 #5 (p. 8)",
-        "keyNote": "Two dynamic scoping implementations are shallow access and deep access. Source Master Bank highlighted shallow binding too, which is a different referencing-environment binding strategy."
+        "keyNote": "Two dynamic scoping implementations are shallow access and deep access. Source Master Bank highlighted shallow binding too, which is a different referencing-environment binding strategy. The PDF marks only Shallow access and Deep access (A, C); shallow binding is not an implementation method.",
+        "bankId": "m10-5",
+        "masterPdfAnswers": [
+          0,
+          2
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       }
     ]
   },
@@ -773,16 +1017,22 @@ const FINAL_EXAM_MCQ_PAPERS = {
         "chapter": "6",
         "stem": "Which of the following is not a string length option for character string types?",
         "options": [
+          "Limited dynamic length",
           "Dynamic length",
-          "Static length",
           "All strings are of a single fixed length",
-          "Limited dynamic length"
+          "Static length"
         ],
         "answers": [
           2
         ],
-        "ref": "2014 Jan CS703 Q2 #1 · Master MCQ Bank Ch. 6 #6 (p. 4)",
-        "keyNote": null
+        "ref": "January 2014 CS703 partial final · Q2 #1 · PDF p. 5",
+        "keyNote": "",
+        "bankId": "m6-6",
+        "masterPdfAnswers": [
+          2
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2014-PG-2",
@@ -791,16 +1041,22 @@ const FINAL_EXAM_MCQ_PAPERS = {
         "chapter": "6",
         "stem": "Which of the following is not a primary design issue for pointers?",
         "options": [
+          "Can pointers point to other pointers?",
           "Are pointers restricted as to the type of value to which they can point?",
           "What is the lifetime of a heap-dynamic variable?",
-          "Can pointers point to other pointers?",
           "Should the language support pointer types, reference types, or both?"
         ],
         "answers": [
-          2
+          0
         ],
-        "ref": "2014 Jan CS703 Q2 #2 · Master MCQ Bank Ch. 6 #14 (p. 5)",
-        "keyNote": "2014 printed MCQ is NOT primary design issue. The scan displays handwritten ticks that are not necessarily the official correct key; the bank considers 'Can pointers point to other pointers?' the non-design issue."
+        "ref": "January 2014 CS703 partial final · Q2 #2 · PDF p. 5",
+        "keyNote": "2014 printed MCQ is NOT primary design issue. The scan displays handwritten ticks that are not necessarily the official correct key; the bank considers 'Can pointers point to other pointers?' the non-design issue.",
+        "bankId": "m6-14",
+        "masterPdfAnswers": [
+          0
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2014-PG-3",
@@ -815,12 +1071,20 @@ const FINAL_EXAM_MCQ_PAPERS = {
           "C++"
         ],
         "answers": [
-          0,
+          1,
           2,
           3
         ],
-        "ref": "2014 Jan CS703 Q2 #3 · Master MCQ Bank Ch. 7 #7 (p. 5)",
-        "keyNote": "2014 scan has checks on Java, C and C++; original Master Bank answer highlights different choices. Review source and language-specific operators."
+        "ref": "January 2014 CS703 partial final · Q2 #3 · PDF p. 5",
+        "keyNote": "2014 scan has checks on Java, C and C++; original Master Bank answer highlights different choices. Review source and language-specific operators. Earlier scan annotations/reconstructed key differed; grading here follows the Master Bank PDF. The PDF marks C++, C and Ada. Java also short-circuits &&/||; Ada short-circuit forms are and then/or else. The 2014 scan uses a different marked combination.",
+        "bankId": "m7-7",
+        "masterPdfAnswers": [
+          1,
+          2,
+          3
+        ],
+        "answerSource": "Master Bank PDF · matched by answer text",
+        "variant": false
       },
       {
         "id": "final-2014-PG-4",
@@ -837,8 +1101,12 @@ const FINAL_EXAM_MCQ_PAPERS = {
           0,
           2
         ],
-        "ref": "2014 Jan CS703 Q2 #4 · Original final scan",
-        "keyNote": "Source scan has 3 choices, with A and C checked; both denote mechanisms rather than inout semantic mode."
+        "ref": "January 2014 CS703 partial final · Q2 #4 · PDF p. 5",
+        "keyNote": "Source scan has 3 choices, with A and C checked; both denote mechanisms rather than inout semantic mode.",
+        "bankId": "m9-6",
+        "masterPdfAnswers": null,
+        "answerSource": "Past-paper variant · reconstructed key (no official model answer available)",
+        "variant": true
       }
     ]
   }
