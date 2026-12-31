@@ -1,6 +1,7 @@
 (() => {
   const STORAGE_KEY = "cs445_w12_trainer_v1";
   const FINAL_MCQ_BANK = MASTER_MCQ_BANK; // 84 questions from the full Ch 5–11 PDF
+  const QUESTION_MAP = new Map(FINAL_MCQ_BANK.map(q => [q.id, q]));
 
   const saved = loadState();
 
