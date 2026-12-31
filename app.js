@@ -1,5 +1,6 @@
 (() => {
   const STORAGE_KEY = "cs445_w12_trainer_v1";
+  const FINAL_MCQ_BANK = MASTER_MCQ_BANK; // 84 questions from the full Ch 5–11 PDF
 
   // Build lookup map including extra 2021B Q4
   const QUESTION_MAP = new Map();
@@ -94,7 +95,7 @@
     const masteredEx = Object.values(state.exMastered).filter(Boolean).length;
     const el = document.getElementById("globalProgressText");
     if (el) {
-      el.textContent = `${masteredMcqs} / ${MCQ_BANK.length} MCQs · ${masteredEx} / ${GIVE_EXAMPLES.length} Examples`;
+      el.textContent = `${masteredMcqs} / ${FINAL_MCQ_BANK.length} Final MCQs · ${masteredEx} / ${GIVE_EXAMPLES.length} Examples`;
     }
   }
 
@@ -152,7 +153,7 @@
       tags.push(`<span class="tag tag-inv">Inverted Stem</span>`);
     }
 
-    const letters = ["a", "b", "c", "d", "e"];
+    const letters = ["a", "b", "c", "d", "e", "f"];
     const optsHtml = options
       .map((optText, idx) => {
         const isSel = selectedSet && selectedSet.has(idx);
@@ -231,7 +232,7 @@
 
   // ==================== TAB 1: ALL MCQs ====================
   function initAllOrders(shuffle) {
-    MCQ_BANK.forEach((q) => {
+    FINAL_MCQ_BANK.forEach((q) => {
       const base = q.options.map((_, i) => i);
       state.allOrders[q.id] = shuffle ? shuffleArray(base) : base;
     });
@@ -243,7 +244,7 @@
     const strip = document.getElementById("allMcqScoreStrip");
     const search = state.allSearch.trim().toLowerCase();
 
-    const filtered = MCQ_BANK.filter((q) => {
+    const filtered = FINAL_MCQ_BANK.filter((q) => {
       if (state.allChapter !== "all" && q.chapter !== state.allChapter) return false;
       if (search) {
         const hay = `${q.stem} ${q.options.join(" ")} ${q.exams.join(" ")}`.toLowerCase();
@@ -256,12 +257,12 @@
     const correctCount = Object.values(state.allChecked).filter((r) => r.correct).length;
     if (state.allMode === "practice") {
       strip.innerHTML = `
-        <span>Showing <strong>${filtered.length}</strong> of ${MCQ_BANK.length} in-scope MCQs</span>
+        <span>Showing <strong>${filtered.length}</strong> of ${FINAL_MCQ_BANK.length} final-scope MCQs</span>
         <span>Practice Score: <strong>${correctCount} / ${answeredCount}</strong> answered</span>
       `;
     } else {
       strip.innerHTML = `
-        <span>Study Key Mode &mdash; Showing <strong>${filtered.length}</strong> of ${MCQ_BANK.length} MCQs with exact Master Bank answers highlighted</span>
+        <span>Study Key Mode &mdash; Showing <strong>${filtered.length}</strong> of ${FINAL_MCQ_BANK.length} MCQs (source-key discrepancies flagged)</span>
         <span>Switch to <strong>Practice</strong> to test yourself</span>
       `;
     }
@@ -286,7 +287,7 @@
         correctIndices: displayedCorrect,
         chapter: q.chapter,
         exams: q.exams,
-        ref: q.ref,
+        ref: q.keyNote ? `${q.ref} | KEY CAUTION: ${q.keyNote}` : q.ref,
         isInverted: false,
         selectedSet: sel,
         revealed: isRevealed,
@@ -522,25 +523,30 @@
   }
 
   function pickFromChapter(ch, count) {
-    const pool = shuffleArray(MCQ_BANK.filter((q) => q.chapter === ch));
+    const pool = shuffleArray(FINAL_MCQ_BANK.filter((q) => q.chapter === ch));
     return pool.slice(0, count);
   }
 
   function generateSimExam() {
     let picked = [];
     if (state.simBlueprint === "2026") {
-      picked = [...pickFromChapter("7", 2), ...pickFromChapter("8", 2), ...pickFromChapter("9", 2)];
-    } else if (state.simBlueprint === "2026-6b") {
+      // December 29 final blueprint: 10 MCQs, one mark each, all Ch. 5–11.
+      picked = shuffleArray(FINAL_MCQ_BANK).slice(0, 10);
+    } else if (state.simBlueprint === "balanced") {
       picked = [
-        ...pickFromChapter("6b", 1),
+        ...pickFromChapter("5", 1),
+        ...pickFromChapter("6", 2),
         ...pickFromChapter("7", 1),
-        ...pickFromChapter("8", 2),
-        ...pickFromChapter("9", 2)
+        ...pickFromChapter("8", 1),
+        ...pickFromChapter("9", 2),
+        ...pickFromChapter("10", 1),
+        ...pickFromChapter("11", 2)
       ];
-    } else if (state.simBlueprint === "2021") {
+      picked = shuffleArray(picked);
+    } else if (state.simBlueprint === "legacy") {
       picked = [...pickFromChapter("7", 3), ...pickFromChapter("8", 3), ...pickFromChapter("9", 4)];
     } else {
-      picked = shuffleArray(MCQ_BANK).slice(0, 15);
+      picked = shuffleArray(FINAL_MCQ_BANK).slice(0, 15);
     }
 
     // Build randomized & optionally inverted instances
@@ -562,7 +568,7 @@
         options: shuffledOpts,
         answers: shuffledCorrect,
         isInverted: shouldInvert,
-        ref: q.ref
+        ref: q.keyNote ? `${q.ref} | KEY CAUTION: ${q.keyNote}` : q.ref
       };
     });
 
@@ -603,8 +609,8 @@
       items.forEach((q, idx) => {
         if (setsEqual(state.simSelections[idx] || new Set(), q.answers)) correct++;
       });
-      const marks = (correct * 0.5).toFixed(1);
-      const maxMarks = (items.length * 0.5).toFixed(1);
+      const marks = correct.toFixed(1);
+      const maxMarks = items.length.toFixed(1);
       status.className = `sim-status result-banner ${correct === items.length ? "perfect" : ""}`;
       status.innerHTML = `
         <span><strong>Simulation Graded</strong> &middot; ${invCount} inverted stem${invCount === 1 ? "" : "s"} in this run</span>
