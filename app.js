@@ -10,11 +10,11 @@
     // Tab 1: All MCQs
     allMode: "practice",
     allChapter: "all",
-    allFinalOnly: false,
+    allFinalSource: "all",
     allSearch: "",
     allShuffleSeed: 0,
     allSelections: {}, // id -> Set(optionIndex in displayed order)
-    allChecked: saved.allChecked || {}, // id -> { correct: bool }
+    allChecked: Object.fromEntries(Object.entries(saved.allChecked || {}).filter(([id]) => saved.keyRevision === 3 || !["m10-5", "m11-2", "m11-6", "m11-10", "m11-13", "m5-11"].includes(id))), // id -> { correct: bool }
     allOrders: {}, // id -> array of original option indices
 
     // Tab 3: Exam Simulator
@@ -34,6 +34,8 @@
 
     // Tab 4: Give an Example
     exTier: "all",
+    exChapter: "all",
+    exSearch: "",
     exHidden: {}, // id -> bool
     exAllHidden: false,
     exMastered: saved.exMastered || {}
@@ -52,6 +54,7 @@
       localStorage.setItem(
         STORAGE_KEY,
         JSON.stringify({
+          keyRevision: 3,
           allChecked: state.allChecked,
           exMastered: state.exMastered
         })
@@ -120,6 +123,8 @@
     correctIndices,
     chapter,
     exams,
+    sourceId,
+    answerSource,
     ref,
     isInverted,
     selectedSet,
@@ -139,13 +144,14 @@
     }
 
     const tags = [];
+    if (sourceId) tags.push(`<span class="tag tag-id">${escapeHtml(sourceId)}</span>`);
     tags.push(`<span class="tag tag-ch">Ch. ${escapeHtml(chapter)}</span>`);
     if (isMulti) {
       tags.push(`<span class="tag tag-multi">Select ${correctIndices.length}</span>`);
     }
-    if (exams && exams.length) {
-      exams.forEach((ex) => tags.push(`<span class="tag tag-exam">${escapeHtml(ex)}</span>`));
-    }
+    const examTags = (exams || []).map(ex => typeof ex === "string"
+      ? `<span class="tag tag-exam">${escapeHtml(ex)}</span>`
+      : `<span class="tag ${ex.paper.endsWith("UG") ? "tag-ug" : "tag-pg"}">${escapeHtml(ex.label)} · Q${ex.number}${ex.variant ? " · variant" : ""}</span>`);
     if (showInvertedTag && isInverted) {
       tags.push(`<span class="tag tag-inv">Inverted Stem</span>`);
     }
@@ -200,15 +206,16 @@
       footerHtml = `
         <div class="q-actions">
           <span class="q-feedback ${fbCls}">${fbText}</span>
-          <span class="q-note">${escapeHtml(ref || "")}</span>
+          <span class="q-note">${escapeHtml(answerSource ? `${answerSource} · ${ref || ""}` : ref || "")}</span>
         </div>
       `;
     }
 
     card.innerHTML = `
       <div class="q-top">
-        <p class="q-stem"><span class="q-num">${index}.</span>${escapeHtml(stem)}</p>
         <div class="q-tags">${tags.join("")}</div>
+        <p class="q-stem"><span class="q-num">${index}.</span>${escapeHtml(stem)}</p>
+        ${examTags.length ? `<div class="past-refs"><span class="source-label">Past final:</span> ${examTags.join("")}</div>` : ""}
       </div>
       <div class="q-options">${optsHtml}</div>
       ${footerHtml}
@@ -228,10 +235,14 @@
   }
 
   // ==================== TAB 1: ALL MCQs ====================
+  // Choices such as "b and c" refer to the original letters. Never shuffle them.
+  function canShuffle(options) {
+    return !options.some(t => /^(?:both\s+)?[a-f](?:\s*,|\s+and\s+|\s*,\s*and\s+)/i.test(t) || /all of the above|none of the above/i.test(t));
+  }
   function initAllOrders(shuffle) {
     FINAL_MCQ_BANK.forEach((q) => {
       const base = q.options.map((_, i) => i);
-      state.allOrders[q.id] = shuffle ? shuffleArray(base) : base;
+      state.allOrders[q.id] = shuffle && canShuffle(q.options) ? shuffleArray(base) : base;
     });
   }
   initAllOrders(false);
@@ -243,7 +254,13 @@
 
     const filtered = FINAL_MCQ_BANK.filter((q) => {
       if (state.allChapter !== "all" && q.chapter !== state.allChapter) return false;
-      if (state.allFinalOnly && !q.finalAppearances?.length) return false;
+      const refs = q.finalRefs || [];
+      const source = state.allFinalSource;
+      if (source === "past" && !refs.length) return false;
+      if (source === "none" && refs.length) return false;
+      if (source === "UG" || source === "PG") {
+        if (!refs.some(r => r.paper.endsWith(source))) return false;
+      } else if (!["all","past","none"].includes(source) && !refs.some(r => r.paper === source)) return false;
       if (search) {
         const hay = `${q.stem} ${q.options.join(" ")} ${(q.finalAppearances || []).join(" ")}`.toLowerCase();
         if (!hay.includes(search)) return false;
@@ -267,7 +284,7 @@
 
     list.innerHTML = "";
     if (filtered.length === 0) {
-      list.innerHTML = `<div class="empty-state">No MCQs match "${escapeHtml(state.allSearch)}". Clear the search box or pick another chapter.</div>`;
+      list.innerHTML = `<div class="empty-state">No MCQs match these filters. Use Clear Filters to show the full bank.</div>`;
       return;
     }
 
@@ -279,12 +296,14 @@
       const isRevealed = state.allMode === "study" || Boolean(state.allChecked[q.id]);
 
       const card = buildQuestionCard({
-        index: idx + 1,
+        index: q.id.split("-")[1],
+        sourceId: "PDF Q" + q.id.split("-")[1],
         stem: q.stem,
         options: displayedOpts,
         correctIndices: displayedCorrect,
         chapter: q.chapter,
-        exams: q.finalAppearances?.length ? q.finalAppearances.map(a => `Final ${a}`) : [],
+        exams: q.finalRefs || [],
+        answerSource: "PDF red-marked answer",
         ref: q.keyNote ? `${q.ref} | KEY CAUTION: ${q.keyNote}` : q.ref,
         isInverted: false,
         selectedSet: sel,
@@ -332,8 +351,26 @@
     });
   });
 
-  document.getElementById("finalOnlyFilter")?.addEventListener("change", e => {
-    state.allFinalOnly = e.target.checked;
+  const finalSourceFilter = document.getElementById("finalSourceFilter");
+  // Populate exact paper options and counts from actual data, not hard-coded labels.
+  for (const [key,paper] of Object.entries(FINAL_EXAM_MCQ_PAPERS)) {
+    finalSourceFilter.add(new Option(`${paper.name} (${paper.questions.length})`, key));
+  }
+  for (const option of finalSourceFilter.options) {
+    const count = FINAL_MCQ_BANK.filter(q => option.value === "all" ||
+      (option.value === "past" && q.finalRefs.length) ||
+      (option.value === "none" && !q.finalRefs.length) ||
+      (["UG","PG"].includes(option.value) && q.finalRefs.some(r=>r.paper.endsWith(option.value)))).length;
+    if (["all","past","none","UG","PG"].includes(option.value)) option.textContent += ` (${count})`;
+  }
+  finalSourceFilter.addEventListener("change", e => {
+    state.allFinalSource = e.target.value;
+    renderAllMcqs();
+  });
+  document.getElementById("clearMcqFilters").addEventListener("click", () => {
+    state.allFinalSource = "all"; state.allChapter = "all"; state.allSearch = "";
+    finalSourceFilter.value = "all"; document.getElementById("mcqSearch").value = "";
+    document.querySelectorAll("#chapterFilters .chip").forEach(c => c.classList.toggle("active",c.dataset.ch==="all"));
     renderAllMcqs();
   });
 
@@ -423,8 +460,7 @@
         ...pickFromChapter("11", 2)
       ];
       picked = shuffleArray(picked);
-    } else if (state.simBlueprint === "legacy") {
-      picked = [...pickFromChapter("7", 3), ...pickFromChapter("8", 3), ...pickFromChapter("9", 4)];
+
     } else {
       picked = shuffleArray(FINAL_MCQ_BANK).slice(0, 15);
     }
@@ -437,7 +473,8 @@
         ? q.options.map((_, i) => i).filter((i) => !q.answers.includes(i))
         : q.answers.slice();
 
-      const order = shuffleArray(q.options.map((_, i) => i));
+      const baseOrder = q.options.map((_, i) => i);
+      const order = canShuffle(q.options) ? shuffleArray(baseOrder) : baseOrder;
       const shuffledOpts = order.map((origIdx) => q.options[origIdx]);
       const shuffledCorrect = baseCorrect.map((origAns) => order.indexOf(origAns)).sort((a, b) => a - b);
 
@@ -500,7 +537,7 @@
       const answered = items.filter((_, idx) => state.simSelections[idx] && state.simSelections[idx].size > 0).length;
       status.className = "sim-status";
       status.innerHTML = `
-        <span>All answer options shuffled &middot; ${state.simInvert ? "Stem inversion active (read every word!)" : "Original stems only"}</span>
+        <span>Eligible answer options shuffled &middot; ${state.simInvert ? "Stem inversion active (read every word!)" : "Original stems only"}</span>
         <span><strong>${answered} / ${items.length}</strong> answered</span>
       `;
     }
@@ -608,7 +645,8 @@
         options: q.options,
         correctIndices: q.answers,
         chapter: q.chapter,
-        exams: [q.paper, `Q${q.number}`],
+        exams: [`${q.paper} · Q${q.number}`],
+        answerSource: q.answerSource,
         ref: q.keyNote ? `${q.ref} | KEY CAUTION: ${q.keyNote}` : q.ref,
         isInverted: false,
         selectedSet: selected,
@@ -650,32 +688,34 @@
   // ==================== TAB 4: GIVE AN EXAMPLE ====================
   function renderGiveExamples() {
     const list = document.getElementById("exampleList");
-    const filtered = PROFESSOR_EXAMPLES.filter((ex) => state.exTier === "all" || String(ex.tier) === state.exTier);
-
-    list.innerHTML = "";
+    const filtered = PROFESSOR_EXAMPLES.filter(ex => {
+      const tier=state.exTier, cat=ex.category;
+      const matchesTier=tier==="all" || (tier==="ug" && cat==="Undergraduate final") ||
+        (tier==="pg" && cat==="Postgraduate final only") || (tier==="theory" && cat==="Related final theory") ||
+        (tier==="2" && ex.tier===2) || (tier==="3" && ex.tier===3);
+      return matchesTier && (state.exChapter==="all" || ex.chapters.includes(state.exChapter)) &&
+        `${ex.heading} ${ex.ref} ${ex.category}`.toLowerCase().includes(state.exSearch.trim().toLowerCase());
+    });
+    document.getElementById("exampleScoreStrip").textContent = `Showing ${filtered.length} of ${PROFESSOR_EXAMPLES.length} examples`;
+    list.innerHTML = filtered.length ? "" : '<div class="empty-state">No examples match these filters. Clear filters to see every topic.</div>';
     filtered.forEach((ex) => {
       const hidden = Boolean(state.exHidden[ex.id]);
       const mastered = Boolean(state.exMastered[ex.id]);
-      const tierCls = ex.tier === 1 ? "tag-final" : ex.tier === 2 ? "tag-multi" : "tag-exam";
-      const sourceNote = ex.tier === 1
-        ? "Appeared in a previous final"
-        : ex.tier === 2
-          ? "Highlighted in lectures — not confirmed on a final"
-          : "Earlier non-final exam — optional";
-      const pastYears = ex.pastFinalYears?.length ? ex.pastFinalYears.join(", ") : "";
-      const shortSource = pastYears ? `Finals: ${pastYears}` : ex.tier === 2 ? "Lecture evidence" : "Non-final exam evidence";
+      const tierCls = ex.category==="Undergraduate final" ? "tag-ug" : ex.category==="Postgraduate final only" ? "tag-pg" : ex.tier===2 ? "tag-multi" : "tag-exam";
+      const evidence = ex.examRefs.map(r => `<span class="tag ${r.level==="UG"?"tag-ug":"tag-pg"}">${escapeHtml(r.year+" "+r.month+" "+r.level+" "+r.question)}${r.kind==="theory"?" · theory":""}</span>`);
+      if (ex.lectureFlag) evidence.push('<span class="tag tag-multi">Lecture evidence</span>');
+      if (ex.otherExamFlag) evidence.push('<span class="tag tag-exam">Non-final exam evidence</span>');
 
       const card = document.createElement("article");
       card.className = `ex-card ${mastered ? "mastered" : ""}`;
       card.innerHTML = `
         <div class="ex-head">
           <div>
-            <div class="ex-id"> ${escapeHtml(ex.id)} · Chapter ${escapeHtml(ex.chapter || "?")}</div>
+            <div class="ex-meta"><span class="ex-id">${escapeHtml(ex.id)} · Ch. ${escapeHtml(ex.chapters.join(" / "))}</span><span class="tag ${tierCls}">${escapeHtml(ex.category)}</span></div>
             <p class="ex-prompt">${escapeHtml(ex.heading || ex.prompt)}</p>
-            <span class="ex-ref">${escapeHtml(shortSource)}</span>
-            <details class="ex-sources"><summary>View exact sources</summary><p>${escapeHtml(ex.ref)}</p><p>${escapeHtml(ex.sourceConfidence || "")}</p></details>
+            <div class="past-refs">${evidence.join("")}</div>
+            <details class="ex-sources"><summary>View exact sources and answer evidence</summary><p>${escapeHtml(ex.ref)}</p><p>${escapeHtml(ex.sourceConfidence || "")}</p></details>
           </div>
-          <span class="tag ${tierCls}" title="${escapeHtml(sourceNote)}">${escapeHtml(ex.category || ex.tierLabel)}</span>
         </div>
         <div class="ex-body" ${hidden ? "hidden" : ""}>
           <pre class="ex-code"><code>${escapeHtml(ex.code)}</code></pre>
@@ -713,6 +753,16 @@
     });
   });
 
+  const exampleChapter = document.getElementById("exampleChapter");
+  const exampleSearch = document.getElementById("exampleSearch");
+  exampleChapter.addEventListener("change", e => {state.exChapter=e.target.value;renderGiveExamples();});
+  exampleSearch.addEventListener("input", e => {state.exSearch=e.target.value;renderGiveExamples();});
+  document.getElementById("clearExampleFilters").addEventListener("click", () => {
+    state.exTier="all";state.exChapter="all";state.exSearch="";
+    exampleChapter.value="all";exampleSearch.value="";
+    document.querySelectorAll("#tierFilters .chip").forEach(c=>c.classList.toggle("active",c.dataset.tier==="all"));
+    renderGiveExamples();
+  });
   document.getElementById("toggleAllExamplesBtn").addEventListener("click", (e) => {
     state.exAllHidden = !state.exAllHidden;
     PROFESSOR_EXAMPLES.forEach((ex) => {
@@ -735,3 +785,4 @@
   generateSimExam();
   renderGiveExamples();
 })();
+
