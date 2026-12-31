@@ -36,10 +36,6 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
           All MCQs <span class="tab-count">84</span>
         </button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="past-exams">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
-          12th-Week Exams <span class="tab-count">26</span>
-        </button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="final-exams">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l5 5v13H3V3h5z"/><path d="M8 12h8M8 16h8M8 8h4"/></svg>
           Past Finals <span class="tab-count">44</span>
@@ -62,7 +58,7 @@
       <div class="panel-head">
         <div>
           <h2>Complete Final-Scope MCQ Master Bank</h2>
-          <p class="panel-sub">All 84 original Master MCQ Bank questions from Chapters 5&ndash;11, with PDF answer key and explicit cautions where the source conflicts with later lecture notes. Filter by chapter, practice, or study the key.</p>
+          <p class="panel-sub">All 84 Master Bank questions from Chapters 5&ndash;11. Each of the 29 questions found in the available past-final MCQs is labelled with its exam year and level. Use the finals-only filter to prioritize repeats. Source-key cautions appear after checking answers.</p>
         </div>
         <div class="mode-switch" role="group" aria-label="All MCQs mode">
           <button class="seg-btn active" data-all-mode="practice">Practice</button>
@@ -82,6 +78,7 @@
           <button class="chip" data-ch="11">Ch. 11 ADTs (13)</button>
         </div>
         <div class="toolbar-right">
+          <label class="toggle-control"><input type="checkbox" id="finalOnlyFilter" /><span>Appeared in past finals (29)</span></label>
           <input type="search" id="mcqSearch" class="search-input" placeholder="Filter by keyword (e.g. Ada, switch, binding)..." aria-label="Filter MCQs" />
           <button class="btn-secondary" id="shuffleAllBtn" type="button">Shuffle Options</button>
           <button class="btn-ghost" id="resetAllBtn" type="button">Reset</button>
@@ -90,26 +87,6 @@
 
       <div class="score-strip" id="allMcqScoreStrip"></div>
       <div class="q-list" id="allMcqList"></div>
-    </section>
-
-    <!-- TAB 2: PREVIOUS EXAMS -->
-    <section class="panel" id="panel-past-exams" role="tabpanel">
-      <div class="panel-head">
-        <div>
-          <h2>Previous 12th-Week Exam MCQs (2021 &ndash; 2024)</h2>
-          <p class="panel-sub">Real papers by Prof. Mostafa Abdelazim. Notice how 5 of 6 MCQs on 2024 Dec were recycled verbatim from 2021 Model A &amp; B.</p>
-        </div>
-        <div class="mode-switch" role="group" aria-label="Past exam selector" id="examPaperTabs">
-          <button class="seg-btn active" data-exam="2024">2024 Dec (6)</button>
-          <button class="seg-btn" data-exam="2021A">2021 Model A (10)</button>
-          <button class="seg-btn" data-exam="2021B">2021 Model B (10)</button>
-          <button class="seg-btn" data-exam="all">All Papers (26)</button>
-        </div>
-      </div>
-
-      <div class="exam-banner" id="pastExamBanner"></div>
-      <div class="q-list" id="pastExamList"></div>
-      <div class="exam-footer" id="pastExamFooter"></div>
     </section>
 
     <!-- PAST FINALS: HISTORICAL IN-SCOPE MCQs -->
@@ -184,7 +161,7 @@
       <div class="panel-head">
         <div>
           <h2>Give an Example &amp; Explain — 27 Professor-Aligned Topics</h2>
-          <p class="panel-sub">16 historical final topics, four lecture-supported topics and seven optional non-final questions. Hide answers and mark your progress as you memorize.</p>
+          <p class="panel-sub">16 questions from historical finals, four lecture-highlighted questions, and seven optional topics from non-final exams. Each card shows its chapter, exam evidence and precise source. Hide code to practise recall.</p>
         </div>
         <div class="toolbar-right">
           <button class="btn-secondary" id="toggleAllExamplesBtn" type="button">Hide All Answers</button>
@@ -194,9 +171,9 @@
 
       <div class="filter-row" id="tierFilters">
         <button class="chip active" data-tier="all">All Prompts (27)</button>
-        <button class="chip" data-tier="1">Priority 1 &mdash; Historical Finals (16)</button>
-        <button class="chip" data-tier="2">Priority 2 &mdash; Lecture-supported (4)</button>
-        <button class="chip" data-tier="3">Priority 3 &mdash; Non-final (7)</button>
+        <button class="chip" data-tier="1">Past Final Questions (16)</button>
+        <button class="chip" data-tier="2">Lecture Highlights (4)</button>
+        <button class="chip" data-tier="3">Other Past Exams (7)</button>
       </div>
 
       <div class="example-list" id="exampleList"></div>
@@ -210,7 +187,6 @@
     </div>
   </footer>
 
-  <script src="data.js"></script>
   <script src="master-bank.js"></script>
   <script src="final-mcqs.js"></script>
   <script src="professor-examples.js"></script>
