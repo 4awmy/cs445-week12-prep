@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CS445 Week 12 — MCQ &amp; Give an Example Trainer</title>
+  <title>CS445 Final — MCQ &amp; Give an Example Trainer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -21,12 +21,12 @@
         </span>
         <div>
           <h1 class="site-title">CS445 Final Exam Trainer</h1>
-          <p class="site-meta">Ch. 5&ndash;11 &middot; Prof. Mostafa Abdelazim &middot; 84 Master-Bank MCQs + 11 existing examples</p>
+          <p class="site-meta">Ch. 5&ndash;11 &middot; Prof. Mostafa Abdelazim &middot; 84 Master-Bank MCQs + 44 past-final appearances + 27 examples</p>
         </div>
       </div>
       <div class="session-pill" id="globalProgress" aria-live="polite">
         <span class="dot"></span>
-        <span id="globalProgressText">0 / 84 Final MCQs &middot; 0 / 11 Examples</span>
+        <span id="globalProgressText">0 / 84 Final MCQs &middot; 0 / 27 Examples</span>
       </div>
     </div>
 
@@ -38,7 +38,11 @@
         </button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="past-exams">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
-          Previous Exams <span class="tab-count">26</span>
+          12th-Week Exams <span class="tab-count">26</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="final-exams">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l5 5v13H3V3h5z"/><path d="M8 12h8M8 16h8M8 8h4"/></svg>
+          Past Finals <span class="tab-count">44</span>
         </button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="exam-sim">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
@@ -46,7 +50,7 @@
         </button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="give-example">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-          Give an Example <span class="tab-count">11</span>
+          Give an Example <span class="tab-count">27</span>
         </button>
       </div>
     </nav>
@@ -108,6 +112,34 @@
       <div class="exam-footer" id="pastExamFooter"></div>
     </section>
 
+    <!-- PAST FINALS: HISTORICAL IN-SCOPE MCQs -->
+    <section class="panel" id="panel-final-exams" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>Past Final Exam MCQs (2014&ndash;2025)</h2>
+          <p class="panel-sub">44 in-scope MCQ appearances across six available finals. Choose a paper or practice them all. Undergraduate finals come first; postgraduate questions beyond Ch. 11 are excluded. Some source-key discrepancies are flagged.</p>
+        </div>
+        <div class="toolbar-right">
+          <button class="btn-primary" type="button" id="submitFinalMcqs">Grade Answers</button>
+          <button class="btn-secondary" type="button" id="resetFinalMcqs">Retry</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <label for="finalPaperSelector">Past final</label>
+        <select class="select-input" id="finalPaperSelector">
+          <option value="2025-UG">2025 January &middot; UG (10)</option>
+          <option value="2020-UG">2020 June &middot; UG (10)</option>
+          <option value="2017-UG">2017 January &middot; UG (10)</option>
+          <option value="2024-PG">2024 January &middot; PG, Ch. 5&ndash;11 (5)</option>
+          <option value="2021-PG">2021 January &middot; PG, Ch. 5&ndash;11 (5)</option>
+          <option value="2014-PG">2014 January &middot; PG partial scan (4)</option>
+          <option value="all">All 44 in-scope final appearances</option>
+        </select>
+      </div>
+      <div class="exam-banner" id="finalExamMcqStatus"></div>
+      <div class="q-list" id="finalExamMcqList"></div>
+    </section>
+
     <!-- TAB 3: EXAM SIMULATOR (RANDOMIZED & INVERTED) -->
     <section class="panel" id="panel-exam-sim" role="tabpanel">
       <div class="panel-head">
@@ -151,8 +183,8 @@
     <section class="panel" id="panel-give-example" role="tabpanel">
       <div class="panel-head">
         <div>
-          <h2>Give an Example &amp; Explain (Q2b &mdash; 4 Marks)</h2>
-          <p class="panel-sub">All 11 exact exam &amp; lecture prompts ranked by probability. Hide answers to test yourself on blank paper, then mark each prompt mastered.</p>
+          <h2>Give an Example &amp; Explain — 27 Professor-Aligned Topics</h2>
+          <p class="panel-sub">16 historical final topics, four lecture-supported topics and seven optional non-final questions. Hide answers and mark your progress as you memorize.</p>
         </div>
         <div class="toolbar-right">
           <button class="btn-secondary" id="toggleAllExamplesBtn" type="button">Hide All Answers</button>
@@ -161,10 +193,10 @@
       </div>
 
       <div class="filter-row" id="tierFilters">
-        <button class="chip active" data-tier="all">All Prompts (11)</button>
-        <button class="chip" data-tier="1">Tier 1 &mdash; Guaranteed (3)</button>
-        <button class="chip" data-tier="2">Tier 2 &mdash; Fresh for 2026 (3)</button>
-        <button class="chip" data-tier="3">Tier 3 &mdash; Past Exam Pool (5)</button>
+        <button class="chip active" data-tier="all">All Prompts (27)</button>
+        <button class="chip" data-tier="1">Priority 1 &mdash; Historical Finals (16)</button>
+        <button class="chip" data-tier="2">Priority 2 &mdash; Lecture-supported (4)</button>
+        <button class="chip" data-tier="3">Priority 3 &mdash; Non-final (7)</button>
       </div>
 
       <div class="example-list" id="exampleList"></div>
@@ -180,6 +212,8 @@
 
   <script src="data.js"></script>
   <script src="master-bank.js"></script>
+  <script src="final-mcqs.js"></script>
+  <script src="professor-examples.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
