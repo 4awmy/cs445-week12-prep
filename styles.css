@@ -800,3 +800,26 @@ code, pre {
   .ex-head { flex-wrap: wrap; }
   .ex-head > .tag { order: -1; }
 }
+
+
+/* Source labels sit below each question, never squeezing the stem. */
+.q-top { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+.q-tags { justify-content: flex-start; flex-shrink: 1; }
+.q-stem { max-width: none; overflow-wrap: anywhere; }
+.past-refs, .ex-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.source-label { font-size:.76rem; color:var(--ink-muted); font-weight:600; }
+.tag-ug { color:#065f46; background:#ecfdf5; border-color:#a7f3d0; }
+.tag-pg { color:#5b21b6; background:#f5f3ff; border-color:#ddd6fe; }
+.tag-id { color:var(--ink-muted); background:var(--surface-subtle); border-color:var(--border); }
+.ex-head { display:block; }
+.ex-head > div { min-width:0; }
+.ex-meta { margin-bottom:8px; }
+.ex-prompt { max-width:none; overflow-wrap:anywhere; }
+.ex-sources { margin-top:8px; }
+.example-toolbar { margin-top:10px; }
+#exampleSearch { min-width:0; }
+@media (max-width: 580px) {
+  .past-refs .tag { white-space:normal; }
+  .select-input { max-width:100%; }
+  .toolbar-right { width:100%; }
+}
