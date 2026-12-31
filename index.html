@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261231-3" />
 </head>
 <body>
   <header class="topbar">
@@ -21,7 +21,7 @@
         </span>
         <div>
           <h1 class="site-title">CS445 Final Exam Trainer</h1>
-          <p class="site-meta">Ch. 5&ndash;11 &middot; Prof. Mostafa Abdelazim &middot; 84 Master-Bank MCQs + 44 past-final appearances + 27 examples</p>
+          <p class="site-meta">Ch. 5&ndash;11 &middot; Prof. Mostafa Abdelazim &middot; 84 PDF MCQs · 44 past-final questions · 27 examples</p>
         </div>
       </div>
       <div class="session-pill" id="globalProgress" aria-live="polite">
@@ -57,8 +57,8 @@
     <section class="panel active" id="panel-all-mcqs" role="tabpanel">
       <div class="panel-head">
         <div>
-          <h2>Complete Final-Scope MCQ Master Bank</h2>
-          <p class="panel-sub">All 84 Master Bank questions from Chapters 5&ndash;11. Each of the 29 questions found in the available past-final MCQs is labelled with its exam year and level. Use the finals-only filter to prioritize repeats. Source-key cautions appear after checking answers.</p>
+          <h2>Master MCQ Bank — PDF Answer Key</h2>
+          <p class="panel-sub">All 84 questions from Chapters 5&ndash;11 of your answers PDF. Grading matches its red answer markings exactly. 29 stems appeared in the available past finals; variants are marked separately. Lecture or model-answer disagreements are flagged.</p>
         </div>
         <div class="mode-switch" role="group" aria-label="All MCQs mode">
           <button class="seg-btn active" data-all-mode="practice">Practice</button>
@@ -78,10 +78,18 @@
           <button class="chip" data-ch="11">Ch. 11 ADTs (13)</button>
         </div>
         <div class="toolbar-right">
-          <label class="toggle-control"><input type="checkbox" id="finalOnlyFilter" /><span>Appeared in past finals (29)</span></label>
+          <label for="finalSourceFilter">Exam source</label>
+          <select class="select-input" id="finalSourceFilter">
+            <option value="all">All bank questions</option>
+            <option value="past">Past finals — all levels</option>
+            <option value="UG">Undergraduate finals</option>
+            <option value="PG">Postgraduate finals</option>
+            <option value="none">Not found in available finals</option>
+          </select>
           <input type="search" id="mcqSearch" class="search-input" placeholder="Filter by keyword (e.g. Ada, switch, binding)..." aria-label="Filter MCQs" />
           <button class="btn-secondary" id="shuffleAllBtn" type="button">Shuffle Options</button>
-          <button class="btn-ghost" id="resetAllBtn" type="button">Reset</button>
+          <button class="btn-ghost" id="clearMcqFilters" type="button">Clear Filters</button>
+          <button class="btn-ghost" id="resetAllBtn" type="button">Reset Answers</button>
         </div>
       </div>
 
@@ -94,7 +102,7 @@
       <div class="panel-head">
         <div>
           <h2>Past Final Exam MCQs (2014&ndash;2025)</h2>
-          <p class="panel-sub">44 in-scope MCQ appearances across six available finals. Choose a paper or practice them all. Undergraduate finals come first; postgraduate questions beyond Ch. 11 are excluded. Some source-key discrepancies are flagged.</p>
+          <p class="panel-sub">44 in-scope appearances across six available finals. The January 2025 key is checked against the professor’s handwritten model answer. Other papers use PDF-matched answer text or a clearly labelled reconstructed key for changed options. The 2014 scan is partial.</p>
         </div>
         <div class="toolbar-right">
           <button class="btn-primary" type="button" id="submitFinalMcqs">Grade Answers</button>
@@ -122,7 +130,7 @@
       <div class="panel-head">
         <div>
           <h2>Randomized Exam Simulator (Abdelazim Pattern)</h2>
-          <p class="panel-sub">Draws from the 84-question Ch. 5&ndash;11 Master Bank, shuffles all answer choices, and optionally inverts eligible stems (<code>is</code> &harr; <code>is not</code>, <code>does</code> &harr; <code>does not</code>) so you read every word.</p>
+          <p class="panel-sub">Draws from the 84-question Ch. 5&ndash;11 Master Bank, shuffles eligible answer choices, and optionally inverts eligible stems (<code>is</code> &harr; <code>is not</code>, <code>does</code> &harr; <code>does not</code>) so you read every word.</p>
         </div>
         <button class="btn-primary" id="newSimBtn" type="button">Generate New Exam</button>
       </div>
@@ -133,7 +141,6 @@
           <select id="simBlueprint" class="select-input">
             <option value="2026">Jan 2 Final — 10 random MCQs / 10 marks (Ch. 5–11)</option>
             <option value="balanced">Balanced final — 10 MCQs / 10 marks (all seven chapters)</option>
-            <option value="legacy">Legacy 12th-week drill — 10 MCQs</option>
             <option value="full">Full Gauntlet — 15 MCQs</option>
           </select>
         </div>
@@ -161,7 +168,7 @@
       <div class="panel-head">
         <div>
           <h2>Give an Example &amp; Explain — 27 Professor-Aligned Topics</h2>
-          <p class="panel-sub">16 questions from historical finals, four lecture-highlighted questions, and seven optional topics from non-final exams. Each card shows its chapter, exam evidence and precise source. Hide code to practise recall.</p>
+          <p class="panel-sub">15 direct Give-an-Example topics from finals, one related final-theory topic, four lecture-highlighted questions and seven other exam topics. Each shows UG/PG, exact paper and question number where available. Use the filters to prioritize actual undergraduate finals.</p>
         </div>
         <div class="toolbar-right">
           <button class="btn-secondary" id="toggleAllExamplesBtn" type="button">Hide All Answers</button>
@@ -171,11 +178,26 @@
 
       <div class="filter-row" id="tierFilters">
         <button class="chip active" data-tier="all">All Prompts (27)</button>
-        <button class="chip" data-tier="1">Past Final Questions (16)</button>
-        <button class="chip" data-tier="2">Lecture Highlights (4)</button>
-        <button class="chip" data-tier="3">Other Past Exams (7)</button>
+        <button class="chip" data-tier="ug">Undergraduate finals (14)</button>
+        <button class="chip" data-tier="pg">Postgraduate-only final (1)</button>
+        <button class="chip" data-tier="theory">Related final theory (1)</button>
+        <button class="chip" data-tier="2">Lecture highlights (4)</button>
+        <button class="chip" data-tier="3">Other past exams (7)</button>
       </div>
 
+      <div class="toolbar example-toolbar">
+        <label for="exampleChapter">Chapter</label>
+        <select class="select-input" id="exampleChapter">
+          <option value="all">All chapters</option>
+          <option value="5">Chapter 5</option><option value="6">Chapter 6</option>
+          <option value="7">Chapter 7</option><option value="8">Chapter 8</option>
+          <option value="9">Chapter 9</option><option value="10">Chapter 10</option>
+          <option value="11">Chapter 11</option>
+        </select>
+        <input type="search" id="exampleSearch" class="search-input" placeholder="Search example or exam year..." aria-label="Filter examples" />
+        <button class="btn-ghost" id="clearExampleFilters" type="button">Clear Filters</button>
+      </div>
+      <div class="score-strip" id="exampleScoreStrip" aria-live="polite"></div>
       <div class="example-list" id="exampleList"></div>
     </section>
   </main>
@@ -187,9 +209,10 @@
     </div>
   </footer>
 
-  <script src="master-bank.js"></script>
-  <script src="final-mcqs.js"></script>
-  <script src="professor-examples.js"></script>
-  <script src="app.js"></script>
+  <script src="master-bank.js?v=20261231-3"></script>
+  <script src="final-mcqs.js?v=20261231-3"></script>
+  <script src="professor-examples.js?v=20261231-3"></script>
+  <script src="app.js?v=20261231-3"></script>
 </body>
 </html>
+
