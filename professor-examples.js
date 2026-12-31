@@ -1,4 +1,4 @@
-// All 27 professor-aligned Give-an-Example topics, categorized by evidence.
+// 27 professor-aligned topics; direct final questions, related theory and non-final evidence are distinguished.
 const PROFESSOR_EXAMPLES = [
   {
     "id": "GE-01",
@@ -11,14 +11,56 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Graded answer *(+ Reconstructed textbook answer for the binary-operator half)*.",
     "chapter": "7",
     "heading": "Assignment as an Operand and as a Binary Operator",
-    "category": "Past Final",
+    "category": "Undergraduate final",
     "pastFinalYears": [
-      "2012",
-      "2017",
-      "2020",
+      "2024",
       "2021",
-      "2024"
-    ]
+      "2020",
+      "2017",
+      "2012"
+    ],
+    "chapters": [
+      "7"
+    ],
+    "examRefs": [
+      {
+        "year": "2020",
+        "month": "Jun",
+        "level": "UG",
+        "question": "Q2(b)(iv)",
+        "kind": "example"
+      },
+      {
+        "year": "2017",
+        "month": "Jan",
+        "level": "UG",
+        "question": "Q2(a)(ii)",
+        "kind": "example"
+      },
+      {
+        "year": "2012",
+        "month": "Jun",
+        "level": "UG",
+        "question": "Q4(b)(iv)",
+        "kind": "example"
+      },
+      {
+        "year": "2024",
+        "month": "Jan",
+        "level": "PG",
+        "question": "Q2(a)(v)",
+        "kind": "example"
+      },
+      {
+        "year": "2021",
+        "month": "Jan",
+        "level": "PG",
+        "question": "Q2(a)(iv)",
+        "kind": "example"
+      }
+    ],
+    "lectureFlag": false,
+    "otherExamFlag": true
   },
   {
     "id": "GE-02",
@@ -31,13 +73,48 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Lecture example.",
     "chapter": "10",
     "heading": "ARI Format is Static, but Its Size May Be Dynamic",
-    "category": "Past Final",
+    "category": "Undergraduate final",
     "pastFinalYears": [
-      "2020",
-      "2021",
+      "2025",
       "2024",
-      "2025"
-    ]
+      "2021",
+      "2020"
+    ],
+    "chapters": [
+      "10"
+    ],
+    "examRefs": [
+      {
+        "year": "2025",
+        "month": "Jan",
+        "level": "UG",
+        "question": "Q3(a)(i)",
+        "kind": "example"
+      },
+      {
+        "year": "2020",
+        "month": "Jun",
+        "level": "UG",
+        "question": "Q2(b)(v)",
+        "kind": "example"
+      },
+      {
+        "year": "2024",
+        "month": "Jan",
+        "level": "PG",
+        "question": "Q2(a)(iv)",
+        "kind": "example"
+      },
+      {
+        "year": "2021",
+        "month": "Jan",
+        "level": "PG",
+        "question": "Q2(a)(v)",
+        "kind": "example"
+      }
+    ],
+    "lectureFlag": true,
+    "otherExamFlag": false
   },
   {
     "id": "GE-03",
@@ -50,13 +127,48 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Official model answer + Graded answer.",
     "chapter": "5",
     "heading": "Difference Between Scope and Lifetime of a Variable",
-    "category": "Past Final",
+    "category": "Undergraduate final",
     "pastFinalYears": [
-      "2012",
-      "2017",
+      "2021",
       "2020",
-      "2021"
-    ]
+      "2017",
+      "2012"
+    ],
+    "chapters": [
+      "5"
+    ],
+    "examRefs": [
+      {
+        "year": "2020",
+        "month": "Jun",
+        "level": "UG",
+        "question": "Q2(b)(iii)",
+        "kind": "example"
+      },
+      {
+        "year": "2017",
+        "month": "Jan",
+        "level": "UG",
+        "question": "Q2(a)(i)",
+        "kind": "example"
+      },
+      {
+        "year": "2012",
+        "month": "Jun",
+        "level": "UG",
+        "question": "Q4(b)(iii)",
+        "kind": "example"
+      },
+      {
+        "year": "2021",
+        "month": "Jan",
+        "level": "PG",
+        "question": "Q2(a)(iii)",
+        "kind": "example"
+      }
+    ],
+    "lectureFlag": false,
+    "otherExamFlag": true
   },
   {
     "id": "GE-04",
@@ -69,13 +181,48 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Lecture example + Graded answer.",
     "chapter": "7",
     "heading": "Function Side Effect, Solutions, and Java / C / C++ / C# Comparison",
-    "category": "Past Final",
+    "category": "Undergraduate final",
     "pastFinalYears": [
-      "2020",
-      "2021",
       "2024",
+      "2021",
+      "2020",
       "2014"
-    ]
+    ],
+    "chapters": [
+      "7"
+    ],
+    "examRefs": [
+      {
+        "year": "2020",
+        "month": "Jun",
+        "level": "UG",
+        "question": "Q4(b)(2)",
+        "kind": "example"
+      },
+      {
+        "year": "2024",
+        "month": "Jan",
+        "level": "PG",
+        "question": "Q2(a)(i)",
+        "kind": "example"
+      },
+      {
+        "year": "2021",
+        "month": "Jan",
+        "level": "PG",
+        "question": "Q2(a)(i)",
+        "kind": "example"
+      },
+      {
+        "year": "2014",
+        "month": "Jan",
+        "level": "PG",
+        "question": "Q1(a)",
+        "kind": "theory"
+      }
+    ],
+    "lectureFlag": true,
+    "otherExamFlag": true
   },
   {
     "id": "GE-05",
@@ -88,12 +235,40 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Official model answer + Graded answer *(+ Reconstructed textbook answer for dangling pointer & solutions)*.",
     "chapter": "6",
     "heading": "Problems of Pointers (Dangling Pointer & Lost Heap) and Solutions",
-    "category": "Past Final",
+    "category": "Undergraduate final",
     "pastFinalYears": [
-      "2014",
+      "2025",
       "2024",
-      "2025"
-    ]
+      "2014"
+    ],
+    "chapters": [
+      "6"
+    ],
+    "examRefs": [
+      {
+        "year": "2025",
+        "month": "Jan",
+        "level": "UG",
+        "question": "Q3(a)(iv)",
+        "kind": "example"
+      },
+      {
+        "year": "2024",
+        "month": "Jan",
+        "level": "PG",
+        "question": "Q2(a)(ii)",
+        "kind": "example"
+      },
+      {
+        "year": "2014",
+        "month": "Jan",
+        "level": "PG",
+        "question": "Q1(d)",
+        "kind": "theory"
+      }
+    ],
+    "lectureFlag": false,
+    "otherExamFlag": true
   },
   {
     "id": "GE-06",
@@ -106,11 +281,32 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Reconstructed textbook answer.",
     "chapter": "5",
     "heading": "Binding as an Association Between an Entity and an Attribute",
-    "category": "Past Final",
+    "category": "Undergraduate final",
     "pastFinalYears": [
-      "2020",
-      "2021"
-    ]
+      "2021",
+      "2020"
+    ],
+    "chapters": [
+      "5"
+    ],
+    "examRefs": [
+      {
+        "year": "2020",
+        "month": "Jun",
+        "level": "UG",
+        "question": "Q4(b)(3)",
+        "kind": "example"
+      },
+      {
+        "year": "2021",
+        "month": "Jan",
+        "level": "PG",
+        "question": "Q2(a)(ii)",
+        "kind": "example"
+      }
+    ],
+    "lectureFlag": false,
+    "otherExamFlag": false
   },
   {
     "id": "GE-07",
@@ -123,11 +319,32 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Reconstructed textbook answer.",
     "chapter": "5",
     "heading": "Explicit Heap-Dynamic Storage Binding",
-    "category": "Past Final",
+    "category": "Undergraduate final",
     "pastFinalYears": [
-      "2012",
-      "2020"
-    ]
+      "2020",
+      "2012"
+    ],
+    "chapters": [
+      "5"
+    ],
+    "examRefs": [
+      {
+        "year": "2020",
+        "month": "Jun",
+        "level": "UG",
+        "question": "Q2(b)(ii)",
+        "kind": "example"
+      },
+      {
+        "year": "2012",
+        "month": "Jun",
+        "level": "UG",
+        "question": "Q4(b)(ii)",
+        "kind": "example"
+      }
+    ],
+    "lectureFlag": false,
+    "otherExamFlag": true
   },
   {
     "id": "GE-08",
@@ -140,12 +357,41 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Lecture example + Reconstructed textbook answer.",
     "chapter": "10",
     "heading": "Deep Access vs. Shallow Access, Static Chain, and Dynamic Scoping Speed",
-    "category": "Past Final",
+    "category": "Related final theory",
     "pastFinalYears": [
-      "2016",
       "2020",
+      "2016",
       "2014"
-    ]
+    ],
+    "chapters": [
+      "5",
+      "10"
+    ],
+    "examRefs": [
+      {
+        "year": "2020",
+        "month": "Jun",
+        "level": "UG",
+        "question": "Q4(a)",
+        "kind": "theory"
+      },
+      {
+        "year": "2016",
+        "month": "Jun",
+        "level": "UG",
+        "question": "Q2(b)",
+        "kind": "theory"
+      },
+      {
+        "year": "2014",
+        "month": "Jan",
+        "level": "PG",
+        "question": "Q1(b)–(c)",
+        "kind": "theory"
+      }
+    ],
+    "lectureFlag": false,
+    "otherExamFlag": false
   },
   {
     "id": "GE-09",
@@ -158,10 +404,24 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Lecture example + Graded answer.",
     "chapter": "9",
     "heading": "Type Checking Parameters in ANSI C and C++ (User Choice via Prototypes)",
-    "category": "Past Final",
+    "category": "Postgraduate final only",
     "pastFinalYears": [
       "2024"
-    ]
+    ],
+    "chapters": [
+      "9"
+    ],
+    "examRefs": [
+      {
+        "year": "2024",
+        "month": "Jan",
+        "level": "PG",
+        "question": "Q2(a)(iii)",
+        "kind": "example"
+      }
+    ],
+    "lectureFlag": true,
+    "otherExamFlag": true
   },
   {
     "id": "GE-10",
@@ -174,10 +434,24 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Lecture example + Graded answer.",
     "chapter": "9",
     "heading": "Pass-by-Value via Write-Protected Access Path in ANSI C",
-    "category": "Past Final",
+    "category": "Undergraduate final",
     "pastFinalYears": [
       "2025"
-    ]
+    ],
+    "chapters": [
+      "9"
+    ],
+    "examRefs": [
+      {
+        "year": "2025",
+        "month": "Jan",
+        "level": "UG",
+        "question": "Q3(a)(v)",
+        "kind": "example"
+      }
+    ],
+    "lectureFlag": true,
+    "otherExamFlag": true
   },
   {
     "id": "GE-11",
@@ -190,10 +464,24 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Reconstructed textbook answer.",
     "chapter": "6",
     "heading": "Array Element Access is Slower Than Structure Field Access",
-    "category": "Past Final",
+    "category": "Undergraduate final",
     "pastFinalYears": [
       "2025"
-    ]
+    ],
+    "chapters": [
+      "6"
+    ],
+    "examRefs": [
+      {
+        "year": "2025",
+        "month": "Jan",
+        "level": "UG",
+        "question": "Q3(a)(iii)",
+        "kind": "example"
+      }
+    ],
+    "lectureFlag": false,
+    "otherExamFlag": true
   },
   {
     "id": "GE-12",
@@ -206,10 +494,24 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Official model answer + Lecture example.",
     "chapter": "7",
     "heading": "Referential Transparency",
-    "category": "Past Final",
+    "category": "Undergraduate final",
     "pastFinalYears": [
       "2025"
-    ]
+    ],
+    "chapters": [
+      "7"
+    ],
+    "examRefs": [
+      {
+        "year": "2025",
+        "month": "Jan",
+        "level": "UG",
+        "question": "Q3(a)(ii)",
+        "kind": "example"
+      }
+    ],
+    "lectureFlag": true,
+    "otherExamFlag": true
   },
   {
     "id": "GE-13",
@@ -222,10 +524,24 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Official model answer + Graded answer.",
     "chapter": "5",
     "heading": "Alias for a Variable",
-    "category": "Past Final",
+    "category": "Undergraduate final",
     "pastFinalYears": [
       "2020"
-    ]
+    ],
+    "chapters": [
+      "5"
+    ],
+    "examRefs": [
+      {
+        "year": "2020",
+        "month": "Jun",
+        "level": "UG",
+        "question": "Q2(b)(i)",
+        "kind": "example"
+      }
+    ],
+    "lectureFlag": false,
+    "otherExamFlag": true
   },
   {
     "id": "GE-14",
@@ -238,10 +554,25 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Reconstructed textbook answer.",
     "chapter": "5",
     "heading": "A Variable May Have Different Addresses at Different Times During Execution",
-    "category": "Past Final",
+    "category": "Undergraduate final",
     "pastFinalYears": [
       "2020"
-    ]
+    ],
+    "chapters": [
+      "5",
+      "10"
+    ],
+    "examRefs": [
+      {
+        "year": "2020",
+        "month": "Jun",
+        "level": "UG",
+        "question": "Q4(b)(1)",
+        "kind": "example"
+      }
+    ],
+    "lectureFlag": false,
+    "otherExamFlag": false
   },
   {
     "id": "GE-15",
@@ -254,10 +585,24 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Reconstructed textbook answer.",
     "chapter": "6",
     "heading": "Are Pointers Restricted to Addressing a Particular Data Type?",
-    "category": "Past Final",
+    "category": "Undergraduate final",
     "pastFinalYears": [
       "2017"
-    ]
+    ],
+    "chapters": [
+      "6"
+    ],
+    "examRefs": [
+      {
+        "year": "2017",
+        "month": "Jan",
+        "level": "UG",
+        "question": "Q2(a)(iii)",
+        "kind": "example"
+      }
+    ],
+    "lectureFlag": false,
+    "otherExamFlag": false
   },
   {
     "id": "GE-16",
@@ -270,10 +615,25 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Reconstructed textbook answer *(+ Lecture reference to F# type inference)*.",
     "chapter": "5",
     "heading": "Inference Type of a Variable",
-    "category": "Past Final",
+    "category": "Undergraduate final",
     "pastFinalYears": [
       "2012"
-    ]
+    ],
+    "chapters": [
+      "5",
+      "9"
+    ],
+    "examRefs": [
+      {
+        "year": "2012",
+        "month": "Jun",
+        "level": "UG",
+        "question": "Q4(b)(i)",
+        "kind": "example"
+      }
+    ],
+    "lectureFlag": true,
+    "otherExamFlag": false
   },
   {
     "id": "GE-17",
@@ -286,8 +646,14 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Lecture example.",
     "chapter": "7",
     "heading": "Users Can Define Nonsense Operations Using an Overloaded Operator",
-    "category": "Lecture Highlight",
-    "pastFinalYears": []
+    "category": "Lecture-highlighted",
+    "pastFinalYears": [],
+    "chapters": [
+      "7"
+    ],
+    "examRefs": [],
+    "lectureFlag": true,
+    "otherExamFlag": true
   },
   {
     "id": "GE-18",
@@ -300,8 +666,14 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Lecture example.",
     "chapter": "7",
     "heading": "Widening vs. Narrowing Mixed-Mode Assignment in Java (\"Half of the Assignment\")",
-    "category": "Lecture Highlight",
-    "pastFinalYears": []
+    "category": "Lecture-highlighted",
+    "pastFinalYears": [],
+    "chapters": [
+      "7"
+    ],
+    "examRefs": [],
+    "lectureFlag": true,
+    "otherExamFlag": false
   },
   {
     "id": "GE-19",
@@ -314,8 +686,14 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Lecture example + Reconstructed textbook answer.",
     "chapter": "9",
     "heading": "History-Sensitive Subprogram (`static` Local Variable)",
-    "category": "Lecture Highlight",
-    "pastFinalYears": []
+    "category": "Lecture-highlighted",
+    "pastFinalYears": [],
+    "chapters": [
+      "9"
+    ],
+    "examRefs": [],
+    "lectureFlag": true,
+    "otherExamFlag": false
   },
   {
     "id": "GE-20",
@@ -328,8 +706,14 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Lecture example + Reconstructed textbook answer.",
     "chapter": "9",
     "heading": "Conflict Between Efficiency and Two-Way Data Transfer in Parameter Passing",
-    "category": "Lecture Highlight",
-    "pastFinalYears": []
+    "category": "Lecture-highlighted",
+    "pastFinalYears": [],
+    "chapters": [
+      "9"
+    ],
+    "examRefs": [],
+    "lectureFlag": true,
+    "otherExamFlag": true
   },
   {
     "id": "GE-21",
@@ -342,8 +726,14 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Official model answer + Reconstructed textbook answer.",
     "chapter": "7",
     "heading": "Assignment as a Conditional Target in an Expression",
-    "category": "Other Past Exams",
-    "pastFinalYears": []
+    "category": "Previous non-final exam",
+    "pastFinalYears": [],
+    "chapters": [
+      "7"
+    ],
+    "examRefs": [],
+    "lectureFlag": false,
+    "otherExamFlag": true
   },
   {
     "id": "GE-22",
@@ -356,8 +746,15 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Reconstructed textbook answer.",
     "chapter": "6",
     "heading": "Not All Variables Have Names (Anonymous Variables)",
-    "category": "Other Past Exams",
-    "pastFinalYears": []
+    "category": "Previous non-final exam",
+    "pastFinalYears": [],
+    "chapters": [
+      "5",
+      "6"
+    ],
+    "examRefs": [],
+    "lectureFlag": false,
+    "otherExamFlag": true
   },
   {
     "id": "GE-23",
@@ -370,8 +767,14 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Reconstructed textbook answer.",
     "chapter": "5",
     "heading": "Implicit Heap-Dynamic Variables",
-    "category": "Other Past Exams",
-    "pastFinalYears": []
+    "category": "Previous non-final exam",
+    "pastFinalYears": [],
+    "chapters": [
+      "5"
+    ],
+    "examRefs": [],
+    "lectureFlag": false,
+    "otherExamFlag": true
   },
   {
     "id": "GE-24",
@@ -384,8 +787,14 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Graded answer + Reconstructed textbook answer.",
     "chapter": "5",
     "heading": "A Variable May Have Different Addresses at Different Places in a Program",
-    "category": "Other Past Exams",
-    "pastFinalYears": []
+    "category": "Previous non-final exam",
+    "pastFinalYears": [],
+    "chapters": [
+      "5"
+    ],
+    "examRefs": [],
+    "lectureFlag": false,
+    "otherExamFlag": true
   },
   {
     "id": "GE-25",
@@ -398,8 +807,14 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Official model answer (with conflation caveat) + Reconstructed textbook answer.",
     "chapter": "7",
     "heading": "Multiple-Target Assignment",
-    "category": "Other Past Exams",
-    "pastFinalYears": []
+    "category": "Previous non-final exam",
+    "pastFinalYears": [],
+    "chapters": [
+      "7"
+    ],
+    "examRefs": [],
+    "lectureFlag": false,
+    "otherExamFlag": true
   },
   {
     "id": "GE-26",
@@ -412,8 +827,14 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Graded answer.",
     "chapter": "5",
     "heading": "Binding Operator Symbols to Operations at Language Design Time",
-    "category": "Other Past Exams",
-    "pastFinalYears": []
+    "category": "Previous non-final exam",
+    "pastFinalYears": [],
+    "chapters": [
+      "5"
+    ],
+    "examRefs": [],
+    "lectureFlag": false,
+    "otherExamFlag": true
   },
   {
     "id": "GE-27",
@@ -426,7 +847,13 @@ const PROFESSOR_EXAMPLES = [
     "sourceConfidence": "Reconstructed textbook answer.",
     "chapter": "5",
     "heading": "Dynamic Type Binding",
-    "category": "Other Past Exams",
-    "pastFinalYears": []
+    "category": "Previous non-final exam",
+    "pastFinalYears": [],
+    "chapters": [
+      "5"
+    ],
+    "examRefs": [],
+    "lectureFlag": false,
+    "otherExamFlag": true
   }
 ];
